@@ -32,7 +32,14 @@ def generate_launch_description():
 
     simulation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(wpr_share, 'launch', 'robocup_home.launch.py')))
+            os.path.join(get_package_share_directory('project_bringup'), 'launch', 'home_sim.launch.py')),
+        launch_arguments={
+            'gui': LaunchConfiguration('gui'),
+            'pose_x': LaunchConfiguration('pose_x'),
+            'pose_y': LaunchConfiguration('pose_y'),
+            'pose_yaw': LaunchConfiguration('pose_yaw'),
+            'use_sim_time': 'true',
+        }.items())
 
     map_server = Node(
         package='nav2_map_server',
@@ -104,9 +111,14 @@ def generate_launch_description():
         DeclareLaunchArgument('project_root', default_value=os.path.expanduser('~/ROS2hw')),
         DeclareLaunchArgument('model_id', default_value='ppo_v2_recommended'),
         DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('policy', default_value='true'),
+        DeclareLaunchArgument('pose_x', default_value='-6.0'),
+        DeclareLaunchArgument('pose_y', default_value='-0.5'),
+        DeclareLaunchArgument('pose_yaw', default_value='0.0'),
         # Spawn is at (-6.0, -0.5), exactly on the map edge; AMCL starts 0.1 m inside
-# so the global planner does not reject the start pose as out of costmap.
+# so the global planner does not reject the start pose as out of costmap. For an
+# interior start pose, pass initial_x:=<pose_x> so AMCL matches the robot.
         DeclareLaunchArgument('initial_x', default_value='-5.9'),
         DeclareLaunchArgument('initial_y', default_value='-0.5'),
         DeclareLaunchArgument('initial_yaw', default_value='0.0'),

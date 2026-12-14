@@ -33,7 +33,14 @@ def generate_launch_description():
 
     simulation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(wpr_share, 'launch', 'robocup_home.launch.py')))
+            os.path.join(get_package_share_directory('project_bringup'), 'launch', 'home_sim.launch.py')),
+        launch_arguments={
+            'gui': LaunchConfiguration('gui'),
+            'pose_x': LaunchConfiguration('pose_x'),
+            'pose_y': LaunchConfiguration('pose_y'),
+            'pose_yaw': LaunchConfiguration('pose_yaw'),
+            'use_sim_time': 'true',
+        }.items())
 
     map_server = Node(
         package='nav2_map_server',
@@ -152,8 +159,10 @@ def generate_launch_description():
             'range_max': 10.0,
             'v_max': 0.26,
             'w_max': 1.0,
-            'acceleration': 0.8,
-            'angular_acceleration': 2.5,
+            # Matched to the trained policy limits (config robot.acceleration /
+            # angular_acceleration) so the baseline is not given faster ramps.
+            'acceleration': 0.5,
+            'angular_acceleration': 2.0,
             'control_dt': 0.05,
             'stale_timeout': 0.5,
             'sensor_timeout': 0.5,
@@ -176,8 +185,15 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('safety', default_value='true'),
-        DeclareLaunchArgument('initial_x', default_value='-6.0'),
+        DeclareLaunchArgument('pose_x', default_value='-6.0'),
+        DeclareLaunchArgument('pose_y', default_value='-0.5'),
+        DeclareLaunchArgument('pose_yaw', default_value='0.0'),
+        # AMCL must start where the robot was spawned; for the course spawn pose
+        # on the map edge, keep initial_x slightly inside the map, matching
+        # ppo_nav.launch.py so both stacks localise from the same pose.
+        DeclareLaunchArgument('initial_x', default_value='-5.9'),
         DeclareLaunchArgument('initial_y', default_value='-0.5'),
         DeclareLaunchArgument('initial_yaw', default_value='0.0'),
         simulation,

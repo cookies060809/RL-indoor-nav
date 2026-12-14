@@ -1,0 +1,60 @@
+{
+  "tag": "obstacle_sweep",
+  "stack": "ppo",
+  "model_id": null,
+  "date": "2026-12-14T09:24:39+00:00",
+  "git_commit": "3b81a7d",
+  "criteria": {
+    "goal_radius_m": 0.3,
+    "hold_seconds": 1.0,
+    "source": "TF map->base_footprint, identical rule for both stacks"
+  },
+  "obstacle_route": "4.00,3.70;4.00,1.50",
+  "aggregate": {
+    "episodes": 1,
+    "reached": 1,
+    "success_rate": 1.0,
+    "mean_sim_seconds_reached": 8.6,
+    "mean_sim_seconds_all": 8.6,
+    "mean_path_length_map_m": 2.01,
+    "mean_final_distance_m": 0.238,
+    "episodes_with_contact": 0,
+    "episodes_with_safety_intervention": 0,
+    "total_safety_interventions": 0,
+    "reasons": {
+      "goal_reached": 1
+    }
+  },
+  "results": [
+    {
+      "start_map": [
+        2.4,
+        3.2,
+        0.0
+      ],
+      "goal_map": [
+        4.5,
+        2.0
+      ],
+      "reached": true,
+      "reason": "goal_reached",
+      "reported_reached": true,
+      "sim_seconds": 8.6,
+      "path_length_m": 2.03,
+      "path_length_map_m": 2.01,
+      "final_distance_m": 0.238,
+      "safety_interventions": 0,
+      "intervention_samples": 0,
+      "escape_samples": 0,
+      "goal_hold_samples": 9,
+      "tracking_samples": 71,
+      "stopped_samples": 6,
+      "goal_republishes": 0,
+      "mean_cmd_v": 0.232,
+      "min_obstacle_distance_m": 0.625,
+      "contact_samples": 0,
+      "id": "ep_00_s+2.4_+3.2_g+4.5_+2.0",
+      "csv": "experiments/ppo_v2/linux_home/obstacle_sweep/ep_00_s+2.4_+3.2_g+4.5_+2.0.csv"
+    }
+  ]
+}

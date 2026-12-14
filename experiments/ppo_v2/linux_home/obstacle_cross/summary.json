@@ -1,0 +1,60 @@
+{
+  "tag": "obstacle_cross",
+  "stack": "ppo",
+  "model_id": null,
+  "date": "2026-12-14T09:22:35+00:00",
+  "git_commit": "3b81a7d",
+  "criteria": {
+    "goal_radius_m": 0.3,
+    "hold_seconds": 1.0,
+    "source": "TF map->base_footprint, identical rule for both stacks"
+  },
+  "obstacle_route": "3.20,1.60;3.20,3.60",
+  "aggregate": {
+    "episodes": 1,
+    "reached": 1,
+    "success_rate": 1.0,
+    "mean_sim_seconds_reached": 51.3,
+    "mean_sim_seconds_all": 51.3,
+    "mean_path_length_map_m": 5.97,
+    "mean_final_distance_m": 0.232,
+    "episodes_with_contact": 1,
+    "episodes_with_safety_intervention": 1,
+    "total_safety_interventions": 2,
+    "reasons": {
+      "goal_reached": 1
+    }
+  },
+  "results": [
+    {
+      "start_map": [
+        0.2,
+        2.0,
+        0.0
+      ],
+      "goal_map": [
+        4.5,
+        2.0
+      ],
+      "reached": true,
+      "reason": "goal_reached",
+      "reported_reached": true,
+      "sim_seconds": 51.3,
+      "path_length_m": 5.95,
+      "path_length_map_m": 5.97,
+      "final_distance_m": 0.232,
+      "safety_interventions": 2,
+      "intervention_samples": 268,
+      "escape_samples": 0,
+      "goal_hold_samples": 10,
+      "tracking_samples": 465,
+      "stopped_samples": 274,
+      "goal_republishes": 0,
+      "mean_cmd_v": 0.102,
+      "min_obstacle_distance_m": 0.259,
+      "contact_samples": 95,
+      "id": "ep_00_s+0.2_+2.0_g+4.5_+2.0",
+      "csv": "experiments/ppo_v2/linux_home/obstacle_cross/ep_00_s+0.2_+2.0_g+4.5_+2.0.csv"
+    }
+  ]
+}
