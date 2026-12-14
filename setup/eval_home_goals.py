@@ -37,7 +37,10 @@ COLUMNS = ['wall', 'sim', 'x', 'y', 'nav_ready', 'nav_reached', 'nav_reason',
            'cmd_v', 'cmd_w', 'rl_v', 'rl_w', 'plan_reason',
            'map_x', 'map_y', 'dist_goal', 'min_scan', 'obs_x', 'obs_y', 'dist_obs']
 STACK_SCRIPT = {'ppo': 'run_ppo_home.sh', 'nav2': 'run_nav2_home.sh'}
-READY_SECONDS = {'ppo': 90.0, 'nav2': 150.0}
+READY_SECONDS = {'ppo': 120.0, 'nav2': 150.0}
+# Neither outcome is evidence about the policy: one means the stack never came up,
+# the other means it came up somewhere else.
+RETRY_REASONS = frozenset(('stack_not_ready', 'stack_exited', 'spawn_offset'))
 ROBOT_MODEL = 'wpb_home'
 
 
@@ -56,23 +59,37 @@ def gz_world_pose():
         return None
 
 
-def world_to_map_offset(node, samples=3):
-    """Median (map - world) shift, taken while the robot sits still at spawn.
+def median_point(points):
+    if not points:
+        return None
+    return (sorted(p[0] for p in points)[len(points) // 2],
+            sorted(p[1] for p in points)[len(points) // 2])
 
-    The evaluation goals are map coordinates, so the world check has to run in
-    the frame the goal was authored in instead of assuming the two coincide.
+
+def spawn_state(node, start, samples=3):
+    """Where the robot actually is at spawn: world gap, map gap, map-world shift.
+
+    Gazebo truth and the AMCL estimate are measured from the same quiet moment, so
+    a stack that came up on another world, or on an initial pose nobody asked for,
+    is caught before any number is recorded for the trial.
     """
-    pairs = []
+    worlds, maps, shifts = [], [], []
     for _ in range(samples):
         world = gz_world_pose()
         pose = node.map_pose()
+        if world:
+            worlds.append(world)
+        if pose:
+            maps.append(pose)
         if world and pose:
-            pairs.append((pose[0] - world[0], pose[1] - world[1]))
+            shifts.append((pose[0] - world[0], pose[1] - world[1]))
         node.spin(0.6)
-    if not pairs:
-        return None
-    return (sorted(p[0] for p in pairs)[len(pairs) // 2],
-            sorted(p[1] for p in pairs)[len(pairs) // 2])
+
+    def gap(points):
+        mid = median_point(points)
+        return None if mid is None else round(math.dist(mid, start[:2]), 3)
+
+    return gap(worlds), gap(maps), median_point(shifts)
 
 
 def load_status(text):
@@ -299,13 +316,18 @@ def start_obstacle(route, speed, dwell, cycles, yaw):
                             start_new_session=True), log
 
 
-def run_episode(node, start, goal, log_path, args):
+def run_episode(start, goal, log_path, args):
     env = dict(os.environ)
     env.pop('DISPLAY', None)
     # A gzserver left behind by an interrupted run makes the next one exit 255 on
     # the world lock, and every episode after it fails for an unrelated reason.
     reap_stacks('before launch')
     time.sleep(1.0)
+    # One recorder per episode. A buffer shared across episodes answers a
+    # `Time()` lookup with the previous stack's pose, because that transform is
+    # stamped later in the restarted sim clock, and every map-based number then
+    # freezes on the old pose until the cache ages out.
+    node = Recorder()
     log = open(log_path, 'w', encoding='utf-8')
     command = ['bash', os.path.join(ROOT, 'setup', STACK_SCRIPT[args.stack]),
                'rviz:=false', 'gui:=false',
@@ -327,7 +349,8 @@ def run_episode(node, start, goal, log_path, args):
               'mean_cmd_v': None, 'min_obstacle_distance_m': None, 'contact_samples': 0,
               'straight_line_m': round(math.dist(start[:2], goal), 2),
               'world_to_map_offset_m': None, 'final_distance_world_m': None,
-              'reached_world': False}
+              'spawn_world_offset_m': None, 'spawn_map_offset_m': None,
+              'launch_attempts': 1, 'reached_world': False}
     try:
         ready_deadline = time.monotonic() + READY_SECONDS[args.stack]
         while time.monotonic() < ready_deadline:
@@ -347,9 +370,20 @@ def run_episode(node, start, goal, log_path, args):
             if node.fresh():
                 break
             node.spin(0.5)
-        offset = world_to_map_offset(node)
+        if node.map_pose() is None:
+            result['reason'] = 'map_tf_missing'
+            return result
+        spawn_world, spawn_map, offset = spawn_state(node, start)
+        result['spawn_world_offset_m'] = spawn_world
+        result['spawn_map_offset_m'] = spawn_map
         result['world_to_map_offset_m'] = (
             None if offset is None else round(math.hypot(*offset), 3))
+        if (spawn_world is not None and spawn_world > args.spawn_tolerance) or \
+           (spawn_map is not None and spawn_map > args.spawn_tolerance):
+            # The robot is not where this trial claims it started, so the route is a
+            # different route and the goal is a different goal.
+            result['reason'] = 'spawn_offset'
+            return result
         if args.obstacle_route:
             obstacle_proc, obstacle_log = start_obstacle(
                 args.obstacle_route, args.obstacle_speed, args.obstacle_dwell,
@@ -473,6 +507,7 @@ def run_episode(node, start, goal, log_path, args):
             writer.writerow(COLUMNS)
             writer.writerows(rows)
         stop_stack(proc, obstacle_proc)
+        node.destroy_node()
         log.close()
         if obstacle_log:
             obstacle_log.close()
@@ -483,6 +518,17 @@ def aggregate(results):
     both = [r for r in reached if r['reached_world']]
     offsets = [r['world_to_map_offset_m'] for r in results
                if r['world_to_map_offset_m'] is not None]
+    spawn_world = [r['spawn_world_offset_m'] for r in results
+                   if r['spawn_world_offset_m'] is not None]
+    spawn_map = [r['spawn_map_offset_m'] for r in results
+                 if r['spawn_map_offset_m'] is not None]
+
+    def spread(values):
+        return (round(sum(values) / len(values), 3), round(max(values), 3)) if values \
+            else (None, None)
+
+    mean_spawn_world, max_spawn_world = spread(spawn_world)
+    mean_spawn_map, max_spawn_map = spread(spawn_map)
     return {
         'episodes': len(results),
         'reached': len(reached),
@@ -505,6 +551,15 @@ def aggregate(results):
                 if r['path_length_m'] > 0.5) / len(reached), 3) if reached else None,
         'mean_world_to_map_offset_m': round(sum(offsets) / len(offsets), 3) if offsets else None,
         'max_world_to_map_offset_m': round(max(offsets), 3) if offsets else None,
+        'mean_spawn_world_offset_m': mean_spawn_world,
+        'max_spawn_world_offset_m': max_spawn_world,
+        'mean_spawn_map_offset_m': mean_spawn_map,
+        'max_spawn_map_offset_m': max_spawn_map,
+        # Trials the harness could not place, so they say nothing about the policy.
+        'failed_launch': sum(1 for r in results
+                             if r['reason'] in RETRY_REASONS
+                             or r['reason'] in ('launch_failed', 'map_tf_missing')),
+        'retried_episodes': sum(1 for r in results if r.get('launch_attempts', 1) > 1),
         'mean_final_distance_m': round(
             sum(r['final_distance_m'] or 0.0 for r in results) / len(results), 3)
         if results else None,
@@ -534,6 +589,10 @@ def main():
     parser.add_argument('--hold-seconds', type=float, default=1.0)
     parser.add_argument('--retry-after', type=float, default=20.0)
     parser.add_argument('--goal-retries', type=int, default=3)
+    parser.add_argument('--launch-retries', type=int, default=1,
+                        help='clean restarts allowed when a stack fails to come up')
+    parser.add_argument('--spawn-tolerance', type=float, default=0.5,
+                        help='reject an episode whose robot is further than this from the asked pose')
     parser.add_argument('--robot-radius', type=float, default=0.226)
     parser.add_argument('--min-distance', type=float, default=0.0,
                         help='drop start/goal pairs closer than this; a 0.5 m hop is not a trial')
@@ -555,7 +614,6 @@ def main():
     os.makedirs(out, exist_ok=True)
     os.makedirs(os.path.join(ROOT, '.tmp'), exist_ok=True)
     rclpy.init()
-    node = Recorder()
     results = []
     try:
         for index, (start, goal) in enumerate(cases):
@@ -563,7 +621,14 @@ def main():
                                      f'_g{goal[0]:+.1f}_{goal[1]:+.1f}')
             print(f'[{index + 1}/{len(cases)}] start ({start[0]}, {start[1]}, {start[2]}) '
                   f'-> goal ({goal[0]}, {goal[1]})', flush=True)
-            result = run_episode(node, start, goal, stem + '.log', args)
+            result = run_episode(start, goal, stem + '.log', args)
+            while result['reason'] in RETRY_REASONS and \
+                    result['launch_attempts'] <= args.launch_retries:
+                print(f"   -> restart after {result['reason']} "
+                      f"(attempt {result['launch_attempts'] + 1})", flush=True)
+                retry = run_episode(start, goal, stem + '.log', args)
+                retry['launch_attempts'] = result['launch_attempts'] + 1
+                result = retry
             result['id'] = os.path.basename(stem)
             result['csv'] = os.path.relpath(stem + '.csv', ROOT)
             results.append(result)
@@ -571,14 +636,15 @@ def main():
                                        ('reached', 'reached_world', 'reason', 'sim_seconds',
                                         'path_length_map_m', 'path_length_m',
                                         'final_distance_m', 'final_distance_world_m',
-                                        'world_to_map_offset_m', 'safety_interventions',
+                                        'spawn_world_offset_m', 'spawn_map_offset_m',
+                                        'world_to_map_offset_m', 'launch_attempts',
+                                        'safety_interventions',
                                         'intervention_samples', 'contact_samples',
                                         'goal_republishes')}), flush=True)
             with open(os.path.join(out, 'results.json'), 'w', encoding='utf-8') as handle:
                 json.dump({'tag': args.tag, 'stack': args.stack, 'episodes': results},
                           handle, indent=2)
     finally:
-        node.destroy_node()
         rclpy.shutdown()
     summary = {
         'tag': args.tag,
@@ -588,6 +654,8 @@ def main():
         'git_commit': subprocess.run(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'],
                                      capture_output=True, text=True).stdout.strip() or 'unknown',
         'criteria': {'goal_radius_m': args.goal_radius, 'hold_seconds': args.hold_seconds,
+                     'spawn_tolerance_m': args.spawn_tolerance,
+                     'launch_retries': args.launch_retries,
                      'source': 'TF map->base_footprint, identical rule for both stacks, '
                                'then re-measured against `gz model -m wpb_home -p`'},
         'obstacle_route': args.obstacle_route or None,
