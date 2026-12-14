@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-12-14T08:00:27.584232+00:00",
+  "command": "training/scripts/eval_home_layout.py --episodes 48 --output experiments/home_layout/eval/ppo_v2_recommended_test",
+  "model": "/home/qiqi/ros2/ROS2proj/models/ppo_v2_recommended/policy.zip",
+  "layout": "/home/qiqi/ros2/ROS2proj/experiments/home_layout/home_layout.json",
+  "layout_source_world": "/home/qiqi/ros2/ros2_ws/src/wpr_simulation2/worlds/robocup_home.world",
+  "layout_rectangles": 19,
+  "layout_wall_rectangles": 12,
+  "layout_furniture_rectangles": 7,
+  "layout_map_agreement": {
+    "outline_overlap_with_map_pgm": 0.7446,
+    "outline_within_9cm_of_map_wall": 0.8684
+  },
+  "episodes": 48,
+  "split": "test",
+  "environment": {
+    "stage": "mixed",
+    "room_half_size": 5.16,
+    "planner_resolution": 0.15,
+    "planner_margin": 0.08,
+    "lookahead": 1.2,
+    "max_steps": 600,
+    "timeout_factor": 3.0,
+    "goal_radius": 0.3,
+    "goal_hold_seconds": 1.0,
+    "stuck_seconds": 10.0,
+    "min_goal_distance": 1.5,
+    "max_goal_distance": 4.0,
+    "turn_grace_seconds": 4.0,
+    "turn_rate_threshold": 0.2,
+    "progress_epsilon": 0.005,
+    "subgoal_mode": "visible",
+    "visibility_margin": 0.04,
+    "layout_file": "/home/qiqi/ros2/ROS2proj/experiments/home_layout/home_layout.json"
+  },
+  "robot": {
+    "radius": 0.226,
+    "v_max": 0.26,
+    "w_max": 1.0,
+    "acceleration": 0.5,
+    "angular_acceleration": 2.0,
+    "dt": 0.1
+  },
+  "note": "2D simulator on the Gazebo home collision layout. Measures how the random-rectangle training distribution transfers to the real map; it is not a Gazebo or real-robot success rate."
+}

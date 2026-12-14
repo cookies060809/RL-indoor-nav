@@ -80,6 +80,9 @@ def validate_config(cfg, require_current=True):
     _require(environment['stage'] in ('mixed',) + STAGES, f'Unknown curriculum stage: {environment["stage"]}')
     _positive(cfg, 'environment', 'room_half_size')
     _require(environment['room_half_size'] > cfg['robot']['radius'], 'room_half_size must exceed robot radius')
+    layout_file = environment.get('layout_file')
+    _require(layout_file is None or (isinstance(layout_file, str) and layout_file.strip()),
+             'environment.layout_file must be a non-empty path string when present')
     _positive(cfg, 'environment', 'planner_resolution')
     _nonnegative(cfg, 'environment', 'planner_margin')
     _positive(cfg, 'environment', 'lookahead')

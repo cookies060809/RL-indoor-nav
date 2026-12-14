@@ -1,5 +1,6 @@
 """Gymnasium task with geometric collision, A* route and moving local goal."""
 import copy
+import json
 import math
 import numpy as np
 import gymnasium as gym
@@ -25,8 +26,43 @@ class IndoorNavEnv(gym.Env):
         high = np.ones_like(low)
         self.observation_space = spaces.Box(low, high, dtype=np.float32)
         self.action_space = spaces.Box(-1, 1, (2,), dtype=np.float32)
+        self.fixed_rectangles = self._load_layout()
+
+    def _load_layout(self):
+        """Read a fixed rectangle layout file, or None for procedural stages.
+
+        Accepts `export_home_layout.py` output: `rectangles` rows are
+        [x_min, y_min, x_max, y_max] in the map frame.
+        """
+        path = self.cfg['environment'].get('layout_file')
+        if not path:
+            return None
+        with open(path, encoding='utf-8') as handle:
+            data = json.load(handle)
+        rows = []
+        for item in data['rectangles']:
+            x_min, y_min, x_max, y_max = (float(value) for value in item[:4])
+            if x_max > x_min and y_max > y_min:
+                rows.append([x_min, y_min, x_max, y_max])
+        if not rows:
+            raise ValueError(f'{path} contains no usable rectangles')
+        return np.asarray(rows, dtype=float)
+
+    def _task_area(self):
+        """Sample start/goal inside the layout instead of the procedural room."""
+        if self.fixed_rectangles is None:
+            half = self.cfg['environment']['room_half_size'] - self.cfg['robot']['radius'] - 0.3
+            return (-half, half, -half, half)
+        margin = self.cfg['robot']['radius'] + 0.2
+        low = self.fixed_rectangles.min(axis=0)
+        high = self.fixed_rectangles.max(axis=0)
+        return (float(low[0]) + margin, float(high[0]) - margin,
+                float(low[1]) + margin, float(high[1]) - margin)
 
     def _make_layout(self, stage):
+        if self.fixed_rectangles is not None:
+            self.actual_stage = 'layout'
+            return self.fixed_rectangles.copy()
         half = self.cfg['environment']['room_half_size']
         rectangles = [
             [-half - 0.2, -half - 0.2, -half, half + 0.2],
@@ -51,15 +87,16 @@ class IndoorNavEnv(gym.Env):
         super().reset(seed=seed)
         environment = self.cfg['environment']
         robot = self.cfg['robot']
-        for _ in range(120):
+        x_lo, x_hi, y_lo, y_hi = self._task_area()
+        attempts = 400 if self.fixed_rectangles is not None else 120
+        for _ in range(attempts):
             self.rectangles = self._make_layout(environment['stage'])
-            half = environment['room_half_size'] - robot['radius'] - 0.3
-            start = self.np_random.uniform(-half, half, 2)
+            start = self.np_random.uniform((x_lo, y_lo), (x_hi, y_hi))
             angle = self.np_random.uniform(-np.pi, np.pi)
             distance = self.np_random.uniform(environment['min_goal_distance'],
                                                environment['max_goal_distance'])
             goal = start + distance * np.array([np.cos(angle), np.sin(angle)])
-            if np.any(np.abs(goal) > half):
+            if not (x_lo <= goal[0] <= x_hi and y_lo <= goal[1] <= y_hi):
                 continue
             if min(clearance_at(start, self.rectangles, robot['radius']),
                    clearance_at(goal, self.rectangles, robot['radius'])) < environment['planner_margin'] + 0.05:
@@ -164,8 +201,10 @@ class IndoorNavEnv(gym.Env):
         if intervening:
             self.intervention_counts[intervention_reason] = self.intervention_counts.get(intervention_reason, 0) + 1
         self.was_intervening = intervening
-        self.requested_distance += float(np.linalg.norm(rate_limited)) * robot['dt']
-        self.executed_distance += float(np.linalg.norm(self.velocity)) * robot['dt']
+        # Linear speed only: mixing omega into a "distance" made the reported
+        # mean speed exceed v_max, which is not a physical forward speed.
+        self.requested_distance += abs(rate_limited[0]) * robot['dt']
+        self.executed_distance += abs(self.velocity[0]) * robot['dt']
         collision = False
         for _ in range(4):
             self.pose = integrate(self.pose, *self.velocity, robot['dt'] / 4)
