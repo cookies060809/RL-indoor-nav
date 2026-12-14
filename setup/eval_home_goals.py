@@ -189,6 +189,79 @@ class Recorder(Node):
             rclpy.spin_once(self, timeout_sec=0.05)
 
 
+STACK_SCRIPTS = frozenset(('local_goal_node', 'policy_node', 'policy_node.py',
+                           'route_manager', 'route_manager.py', 'bev_node', 'safety_node',
+                           'moving_obstacle', 'moving_obstacle.py', 'spawn_entity.py',
+                           'run_ppo_home.sh', 'run_nav2_home.sh', 'run_rl_nav.sh',
+                           'run_obstacle.sh'))
+
+
+def is_stack_process(argv):
+    """Whether a command line belongs to an evaluation stack.
+
+    Only the executable and the script argument are matched, so a shell command
+    that merely mentions one of these paths is not mistaken for a live stack.
+    """
+    if len(argv) < 2:
+        return False
+    if any(os.path.basename(arg) in STACK_SCRIPTS for arg in argv[:4]):
+        return True
+    if any(os.path.basename(arg) in ('gzserver', 'gzclient') for arg in argv[:1]):
+        return True
+    return ('launch' in argv[:3]
+            and any(arg.endswith('.launch.py') for arg in argv[:6])) or \
+        any('/nav2_' in arg for arg in argv[:1])
+
+
+def stack_pids():
+    """Processes belonging to an evaluation stack, excluding this script's own group."""
+    own_group = os.getpgid(0)
+    found = {}
+    for entry in os.listdir('/proc'):
+        if not entry.isdigit():
+            continue
+        pid = int(entry)
+        if pid == os.getpid():
+            continue
+        try:
+            with open(f'/proc/{entry}/cmdline', 'rb') as handle:
+                argv = [part.decode('utf-8', 'replace')
+                        for part in handle.read().split(b'\0') if part]
+            group = os.getpgid(pid)
+        except (FileNotFoundError, ProcessLookupError, PermissionError, NotADirectoryError):
+            continue
+        if group == own_group or not is_stack_process(argv):
+            continue
+        found[pid] = group
+    return found
+
+
+def reap_stacks(label):
+    """Kill stack processes orphaned by an interrupted episode.
+
+    A leaked policy node keeps publishing zero onto /cmd_vel_rl, so the base obeys
+    two publishers at once and every later episode crawls at a third of the speed
+    and times out for a reason that has nothing to do with the policy.
+    """
+    victims = stack_pids()
+    if not victims:
+        return 0
+    for group in set(victims.values()):
+        try:
+            os.killpg(group, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    time.sleep(3.0)
+    for group in set(stack_pids().values()):
+        try:
+            os.killpg(group, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    time.sleep(1.0)
+    print(f'   reaped {len(victims)} leftover stack processes ({label})', flush=True)
+    return len(victims)
+
+
 def stop_process(proc):
     if proc is None or proc.poll() is not None:
         return
@@ -209,9 +282,8 @@ def stop_process(proc):
 def stop_stack(proc, obstacle_proc):
     stop_process(obstacle_proc)
     stop_process(proc)
-    for leftover in ('gzserver', 'gzclient'):
-        subprocess.run(['pkill', '-x', leftover], check=False)
-    time.sleep(2.0)
+    reap_stacks('after episode')
+    time.sleep(1.0)
 
 
 def start_obstacle(route, speed, dwell, cycles, yaw):
@@ -232,8 +304,7 @@ def run_episode(node, start, goal, log_path, args):
     env.pop('DISPLAY', None)
     # A gzserver left behind by an interrupted run makes the next one exit 255 on
     # the world lock, and every episode after it fails for an unrelated reason.
-    for leftover in ('gzserver', 'gzclient'):
-        subprocess.run(['pkill', '-x', leftover], check=False)
+    reap_stacks('before launch')
     time.sleep(1.0)
     log = open(log_path, 'w', encoding='utf-8')
     command = ['bash', os.path.join(ROOT, 'setup', STACK_SCRIPT[args.stack]),
