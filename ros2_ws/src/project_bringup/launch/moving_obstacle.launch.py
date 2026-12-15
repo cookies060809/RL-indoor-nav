@@ -15,7 +15,8 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     share = get_package_share_directory('project_bringup')
-    model = os.path.join(share, 'models', 'moving_obstacle', 'model.sdf')
+    default_model = os.path.join(share, 'models', 'moving_obstacle', 'model.sdf')
+    model = LaunchConfiguration('model')
     script = os.path.join(share, 'scripts', 'moving_obstacle.py')
 
     x0 = LaunchConfiguration('x0')
@@ -49,6 +50,7 @@ def generate_launch_description():
             output='screen')])
 
     return LaunchDescription([
+        DeclareLaunchArgument('model', default_value=default_model),
         DeclareLaunchArgument('x0', default_value='-3.0'),
         DeclareLaunchArgument('y0', default_value='2.0'),
         DeclareLaunchArgument('yaw0', default_value='0.0'),

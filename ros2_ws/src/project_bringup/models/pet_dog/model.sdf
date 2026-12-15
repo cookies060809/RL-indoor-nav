@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <!-- Moving pet-dog proxy: radius 0.15 m, height 0.45 m (crosses lidar z=0.21 m).
+       Driven by libgazebo_ros_planar_move via the same /obstacle namespace as
+       the base moving_obstacle model so moving_obstacle.py and the evaluator can
+       drive and measure it without extra topics. -->
+  <model name="moving_obstacle">
+    <link name="base_link">
+      <inertial>
+        <mass>6.0</mass>
+        <inertia>
+          <ixx>0.07</ixx><iyy>0.07</iyy><izz>0.042</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="body">
+        <pose>0 0 0.225 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.45</length></cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode><mu>0.6</mu><mu_2>0.6</mu_2></ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="body">
+        <pose>0 0 0.225 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.15</radius><length>0.45</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.55 0.35 0.20 1</ambient>
+          <diffuse>0.55 0.35 0.20 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <plugin name="obstacle_move" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <namespace>/obstacle</namespace>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <publish_rate>20</publish_rate>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+      <odometry_frame>obstacle_odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>

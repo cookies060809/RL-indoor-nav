@@ -303,7 +303,7 @@ def stop_stack(proc, obstacle_proc):
     time.sleep(1.0)
 
 
-def start_obstacle(route, speed, dwell, cycles, yaw):
+def start_obstacle(route, speed, dwell, cycles, yaw, model=''):
     """Launch the obstacle spawner and walker against the running Gazebo."""
     points = parse_points(route, with_yaw=False)
     if not points:
@@ -311,6 +311,8 @@ def start_obstacle(route, speed, dwell, cycles, yaw):
     command = ['bash', os.path.join(ROOT, 'setup', 'run_obstacle.sh'),
                f'x0:={points[0][0]}', f'y0:={points[0][1]}', f'route:={route}',
                f'speed:={speed}', f'dwell:={dwell}', f'cycles:={cycles}', f'yaw0:={yaw}']
+    if model:
+        command.append(f'model:={model}')
     log = open(os.path.join(ROOT, '.tmp', 'obstacle.log'), 'w', encoding='utf-8')
     return subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True), log
@@ -332,7 +334,12 @@ def run_episode(start, goal, log_path, args):
     command = ['bash', os.path.join(ROOT, 'setup', STACK_SCRIPT[args.stack]),
                'rviz:=false', 'gui:=false',
                f'pose_x:={start[0]}', f'pose_y:={start[1]}', f'pose_yaw:={start[2]}',
-               f'initial_x:={start[0]}', f'initial_y:={start[1]}', f'initial_yaw:={start[2]}']
+               f'initial_x:={start[0]}', f'initial_y:={start[1]}', f'initial_yaw:={start[2]}',
+               f'furniture:={args.furniture}']
+    if args.world:
+        command.append(f'world:={args.world}')
+    if args.map_yaml:
+        command.append(f'map_yaml:={args.map_yaml}')
     if args.stack == 'ppo' and args.model_id:
         command.append(f'model_id:={args.model_id}')
     proc = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
@@ -387,7 +394,7 @@ def run_episode(start, goal, log_path, args):
         if args.obstacle_route:
             obstacle_proc, obstacle_log = start_obstacle(
                 args.obstacle_route, args.obstacle_speed, args.obstacle_dwell,
-                args.obstacle_cycles, start[2])
+                args.obstacle_cycles, start[2], args.obstacle_model)
         node.send_goal(*goal)
 
         dt = 0.1
@@ -598,6 +605,14 @@ def main():
                         help='drop start/goal pairs closer than this; a 0.5 m hop is not a trial')
     parser.add_argument('--tag', default='develop')
     parser.add_argument('--model-id', default=None)
+    parser.add_argument('--world', default='',
+                        help='Gazebo world file; empty uses the course robocup_home.world')
+    parser.add_argument('--map-yaml', default='',
+                        help='Occupancy map yaml; empty uses the course home map')
+    parser.add_argument('--furniture', default='true',
+                        help='Spawn course furniture (true for home world, false for custom worlds)')
+    parser.add_argument('--obstacle-model', default='',
+                        help='SDF model file for the moving obstacle; empty uses moving_obstacle')
     parser.add_argument('--obstacle-route', default='',
                         help='semicolon x,y list; the first point is the obstacle spawn pose')
     parser.add_argument('--obstacle-radius', type=float, default=0.18)
@@ -659,6 +674,10 @@ def main():
                      'source': 'TF map->base_footprint, identical rule for both stacks, '
                                'then re-measured against `gz model -m wpb_home -p`'},
         'obstacle_route': args.obstacle_route or None,
+        'obstacle_model': args.obstacle_model or None,
+        'world': args.world or None,
+        'map_yaml': args.map_yaml or None,
+        'furniture': args.furniture,
         'aggregate': aggregate(results),
         'results': results,
     }

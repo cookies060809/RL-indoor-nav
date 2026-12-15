@@ -1,0 +1,72 @@
+{
+  "tag": "reapcheck",
+  "stack": "ppo",
+  "model_id": null,
+  "date": "2026-12-14T09:55:26+00:00",
+  "git_commit": "89376c5",
+  "criteria": {
+    "goal_radius_m": 0.3,
+    "hold_seconds": 1.0,
+    "source": "TF map->base_footprint, identical rule for both stacks, then re-measured against `gz model -m wpb_home -p`"
+  },
+  "obstacle_route": null,
+  "aggregate": {
+    "episodes": 1,
+    "reached": 1,
+    "success_rate": 1.0,
+    "reached_confirmed_in_gazebo": 1,
+    "success_rate_confirmed": 1.0,
+    "map_only_successes": [],
+    "mean_sim_seconds_reached": 18.8,
+    "mean_sim_seconds_all": 18.8,
+    "mean_path_length_map_m": 4.71,
+    "mean_path_length_odom_m": 4.66,
+    "mean_path_efficiency": 1.041,
+    "mean_world_to_map_offset_m": 0.0,
+    "max_world_to_map_offset_m": 0.0,
+    "mean_final_distance_m": 0.225,
+    "mean_final_distance_world_m": 0.212,
+    "episodes_with_contact": 0,
+    "episodes_with_safety_intervention": 0,
+    "total_safety_interventions": 0,
+    "reasons": {
+      "goal_reached": 1
+    }
+  },
+  "results": [
+    {
+      "start_map": [
+        -3.9,
+        -2.89,
+        0.0
+      ],
+      "goal_map": [
+        0.0,
+        0.0
+      ],
+      "reached": true,
+      "reason": "goal_reached",
+      "reported_reached": true,
+      "sim_seconds": 18.8,
+      "path_length_m": 4.66,
+      "path_length_map_m": 4.71,
+      "final_distance_m": 0.225,
+      "safety_interventions": 0,
+      "intervention_samples": 0,
+      "escape_samples": 0,
+      "goal_hold_samples": 9,
+      "tracking_samples": 165,
+      "stopped_samples": 7,
+      "goal_republishes": 0,
+      "mean_cmd_v": 0.246,
+      "min_obstacle_distance_m": null,
+      "contact_samples": 0,
+      "straight_line_m": 4.85,
+      "world_to_map_offset_m": 0.0,
+      "final_distance_world_m": 0.212,
+      "reached_world": true,
+      "id": "ep_00_s-3.9_-2.9_g+0.0_+0.0",
+      "csv": "experiments/ppo_v2/linux_home/reapcheck/ep_00_s-3.9_-2.9_g+0.0_+0.0.csv"
+    }
+  ]
+}

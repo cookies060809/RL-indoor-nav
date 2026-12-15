@@ -1,0 +1,430 @@
+[INFO] [launch]: All log files can be found below /home/qiqi/.ros/log/2026-12-15-11-45-38-945158-Ubuntu22-2345965
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [2345992]
+[INFO] [robot_state_publisher-2]: process started with pid [2345994]
+[INFO] [spawn_entity.py-3]: process started with pid [2345996]
+[INFO] [map_server-4]: process started with pid [2345998]
+[INFO] [amcl-5]: process started with pid [2346000]
+[INFO] [lifecycle_manager-6]: process started with pid [2346002]
+[INFO] [planner_server-7]: process started with pid [2346004]
+[INFO] [lifecycle_manager-8]: process started with pid [2346006]
+[INFO] [bev_node-9]: process started with pid [2346014]
+[INFO] [safety_node-10]: process started with pid [2346060]
+[INFO] [route_manager-11]: process started with pid [2346069]
+[INFO] [local_goal_node-12]: process started with pid [2346074]
+[INFO] [bash-13]: process started with pid [2346079]
+[robot_state_publisher-2] [INFO] [1797306339.641025408] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1797306339.641077069] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1797306339.641080488] [robot_state_publisher]: got segment base_top_link
+[robot_state_publisher-2] [INFO] [1797306339.641082572] [robot_state_publisher]: got segment body_back_link
+[robot_state_publisher-2] [INFO] [1797306339.641084683] [robot_state_publisher]: got segment body_link
+[robot_state_publisher-2] [INFO] [1797306339.641086570] [robot_state_publisher]: got segment front_link
+[robot_state_publisher-2] [INFO] [1797306339.641088397] [robot_state_publisher]: got segment head_link
+[robot_state_publisher-2] [INFO] [1797306339.641090213] [robot_state_publisher]: got segment kinect2_camera_frame
+[robot_state_publisher-2] [INFO] [1797306339.641092176] [robot_state_publisher]: got segment kinect2_dock
+[robot_state_publisher-2] [INFO] [1797306339.641094117] [robot_state_publisher]: got segment kinect2_front_frame
+[robot_state_publisher-2] [INFO] [1797306339.641095966] [robot_state_publisher]: got segment kinect2_head_frame
+[robot_state_publisher-2] [INFO] [1797306339.641097794] [robot_state_publisher]: got segment kinect2_ir_optical_frame
+[robot_state_publisher-2] [INFO] [1797306339.641099705] [robot_state_publisher]: got segment kinect2_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1797306339.641101613] [robot_state_publisher]: got segment laser_link
+[amcl-5] [INFO] [1797306339.650781815] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1797306339.651001771] [amcl]: Creating
+[lifecycle_manager-6] [INFO] [1797306339.657333321] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-6] [INFO] [1797306339.663261640] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-8] [INFO] [1797306339.670022748] [lifecycle_manager_navigation]: Creating
+[planner_server-7] [INFO] [1797306339.670181741] [planner_server]: 
+[planner_server-7] 	planner_server lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797306339.670856108] [planner_server]: Creating
+[lifecycle_manager-6] [INFO] [1797306339.673230364] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1797306339.673592561] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[lifecycle_manager-8] [INFO] [1797306339.674751450] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-4] [INFO] [1797306339.674840713] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1797306339.674912523] [map_server]: Creating
+[safety_node-10] [INFO] [1797306339.674977417] [safety_node]: safety_node ready: candidate=/cmd_vel_rl v_max=0.26 w_max=1.00
+[map_server-4] [INFO] [1797306339.676284283] [map_server]: Configuring
+[map_server-4] [INFO] [1797306339.676743876] [map_io]: Loading yaml file: /home/qiqi/ros2/ROS2proj/maps/custom/rooms_narrow.yaml
+[map_server-4] [INFO] [1797306339.676889959] [map_io]: resolution: 0.03
+[map_server-4] [INFO] [1797306339.676893045] [map_io]: origin[0]: -5.97
+[map_server-4] [INFO] [1797306339.676894717] [map_io]: origin[1]: -4.47
+[map_server-4] [INFO] [1797306339.676896490] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1797306339.676898357] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1797306339.676900076] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1797306339.676901968] [map_io]: mode: trinary
+[map_server-4] [INFO] [1797306339.676904248] [map_io]: negate: 0
+[map_server-4] [INFO] [1797306339.678214155] [map_io]: Loading image_file: /home/qiqi/ros2/ROS2proj/maps/custom/rooms_narrow.pgm
+[planner_server-7] [INFO] [1797306339.680289116] [global_costmap.global_costmap]: 
+[planner_server-7] 	global_costmap lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797306339.680558787] [global_costmap.global_costmap]: Creating Costmap
+[map_server-4] [INFO] [1797306339.684776406] [map_io]: Read map /home/qiqi/ros2/ROS2proj/maps/custom/rooms_narrow.pgm: 398 X 298 map @ 0.03 m/cell
+[bev_node-9] [INFO] [1797306339.692491009] [bev_node]: bev_node ready: n=32 extent=4.80 beams=360 spec=bev_nav_v2
+[lifecycle_manager-6] [INFO] [1797306339.693232108] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1797306339.713476165] [amcl]: Configuring
+[amcl-5] [INFO] [1797306339.713538371] [amcl]: initTransforms
+[amcl-5] [INFO] [1797306339.717970344] [amcl]: initPubSub
+[amcl-5] [INFO] [1797306339.722762702] [amcl]: Subscribed to map topic.
+[lifecycle_manager-8] [INFO] [1797306339.717816300] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO] [1797306339.723978701] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-7] [INFO] [1797306339.724314080] [planner_server]: Configuring
+[planner_server-7] [INFO] [1797306339.724337433] [global_costmap.global_costmap]: Configuring
+[planner_server-7] [INFO] [1797306339.727376074] [global_costmap.global_costmap]: Using plugin "static_layer"
+[lifecycle_manager-6] [INFO] [1797306339.729198793] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1797306339.729343691] [map_server]: Activating
+[map_server-4] [INFO] [1797306339.729544366] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1797306339.729699778] [amcl]: Received a 398 X 298 map @ 0.030 m/pix
+[planner_server-7] [INFO] [1797306339.735599970] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-7] [INFO] [1797306339.739519950] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-7] [INFO] [1797306339.739553297] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797306339.741822874] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-7] [INFO] [1797306339.747337994] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797306339.747384680] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-7] [INFO] [1797306339.747681578] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-7] [INFO] [1797306339.757410571] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-7] [INFO] [1797306339.757449457] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797306339.757590842] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-7] [INFO] [1797306339.758021654] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 398 X 298 at 0.030000 m/pix
+[lifecycle_manager-8] [INFO] [1797306339.771770006] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-7] [INFO] [1797306339.771929271] [planner_server]: Activating
+[planner_server-7] [INFO] [1797306339.771961066] [global_costmap.global_costmap]: Activating
+[planner_server-7] [INFO] [1797306339.771968094] [global_costmap.global_costmap]: Checking transform
+[planner_server-7] [INFO] [1797306339.771982795] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[lifecycle_manager-6] [INFO] [1797306339.847032179] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1797306339.847098722] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1797306339.847351285] [amcl]: Activating
+[amcl-5] [INFO] [1797306339.847387881] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1797306339.847449392] [amcl]: Setting pose (0.000000): -3.000 -3.400 0.000
+[amcl-5] [INFO] [1797306339.847689231] [amcl]: Creating bond (amcl) to lifecycle manager.
+[spawn_entity.py-3] [INFO] [1797306339.935424080] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1797306339.935600511] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1797306339.937504924] [spawn_entity]: Waiting for entity xml on robot_description
+[lifecycle_manager-6] [INFO] [1797306339.958179941] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1797306339.958227661] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1797306339.958235490] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-7] [INFO] [1797306340.272484515] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1797306340.272512229] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1797306340.272653078] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1797306340.276196009] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1797306340.350893291] [wpb_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-3] [INFO] [1797306340.396381211] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [wpb_home]
+[gzserver-1] [INFO] [1797306340.512067182] [base_controller]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1797306340.513460781] [base_controller]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1797306340.515378341] [base_controller]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 2345996]
+[amcl-5] [INFO] [1797306340.617012444] [amcl]: createLaserObject
+[planner_server-7] [INFO] [1797306340.772138216] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.287000 but the earliest data is at time 1.187000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-7] [INFO] [1797306341.272639463] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.787000 but the earliest data is at time 1.187000, when looking up transform from frame [base_link] to frame [map]
+[bash-13] [INFO] [1797306341.340738711] [policy_node]: policy ready: spec=bev_nav_v2, goal_mode=local, navigation_gate=True
+[planner_server-7] [INFO] [1797306341.772259494] [global_costmap.global_costmap]: start
+[bev_node-9] [WARN] [1797306342.528227476] [bev_node]: no fresh local goal; withholding observation
+[planner_server-7] [INFO] [1797306342.823343271] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797306342.824322158] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1797306342.926776672] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-8] [INFO] [1797306342.926823945] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO] [1797306342.926830229] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bev_node-9] [WARN] [1797306344.531313067] [bev_node]: no fresh local goal; withholding observation
+[bev_node-9] [WARN] [1797306346.534943193] [bev_node]: no fresh local goal; withholding observation
+[bev_node-9] [WARN] [1797306348.538692435] [bev_node]: no fresh local goal; withholding observation
+[planner_server-7] [WARN] [1797306349.878041044] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[bev_node-9] [INFO] [1797306351.693418592] [bev_node]: BEV 32x32, 18 frames, avg 0.2 ms, goal (1.16, 0.24) map
+[bev_node-9] [INFO] [1797306353.693235789] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.18, 0.07) map
+[bev_node-9] [INFO] [1797306355.693452048] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.19, -0.03) map
+[bev_node-9] [INFO] [1797306357.693979644] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.18, -0.20) map
+[bev_node-9] [INFO] [1797306359.693504955] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.18, -0.21) map
+[bev_node-9] [INFO] [1797306361.693729024] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.16, -0.20) map
+[bev_node-9] [INFO] [1797306363.693940584] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.15, -0.18) map
+[bev_node-9] [INFO] [1797306365.693592493] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.05, -0.24) map
+[bev_node-9] [INFO] [1797306367.693979205] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.97, -0.34) map
+[bev_node-9] [INFO] [1797306369.694203325] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.01, -0.07) map
+[bash-13] [WARN] [1797306370.151203861] [policy_node]: policy stopped: invalid_observation
+[bash-13] [WARN] [1797306370.854572214] [policy_node]: policy stopped: invalid_observation
+[bev_node-9] [INFO] [1797306371.694144713] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (1.11, -0.28) map
+[bash-13] [WARN] [1797306372.859200424] [policy_node]: policy stopped: invalid_observation
+[bev_node-9] [INFO] [1797306373.694182325] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.00, -0.22) map
+[bev_node-9] [INFO] [1797306375.694028480] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.06, -0.41) map
+[bev_node-9] [INFO] [1797306377.694091806] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.88, -0.38) map
+[bev_node-9] [INFO] [1797306379.694407494] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.93, -0.58) map
+[bash-13] [WARN] [1797306380.063250903] [policy_node]: policy stopped: invalid_observation
+[bash-13] [WARN] [1797306380.560367366] [policy_node]: policy stopped: invalid_observation
+[bash-13] [WARN] [1797306380.763981063] [policy_node]: policy stopped: invalid_observation
+[bev_node-9] [INFO] [1797306381.694488816] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.10, -0.35) map
+[bev_node-9] [INFO] [1797306383.695053760] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.16, -0.09) map
+[bev_node-9] [INFO] [1797306385.695337163] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.16, -0.11) map
+[planner_server-7] [WARN] [1797306386.580365180] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bev_node-9] [INFO] [1797306387.694711326] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.18, -0.03) map
+[bev_node-9] [INFO] [1797306389.694558873] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.17, 0.06) map
+[bev_node-9] [INFO] [1797306391.694666015] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.18, 0.09) map
+[bev_node-9] [INFO] [1797306393.695073491] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (1.17, 0.00) map
+[bev_node-9] [INFO] [1797306395.695025719] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.88, -0.09) map
+[bev_node-9] [INFO] [1797306397.694916491] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.37, -0.02) map
+[bev_node-9] [INFO] [1797306399.695007595] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.21, 0.01) map
+[bev_node-9] [INFO] [1797306401.695693206] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.21, 0.01) map
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[safety_node-10] [INFO] [1797306402.807657005] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1797306402.807673302] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bev_node-9] [INFO] [1797306402.807671442] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797306402.807678438] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797306402.807733337] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-7] [INFO] [1797306402.807784578] [planner_server]: Deactivating
+[planner_server-7] [INFO] [1797306402.807803767] [global_costmap.global_costmap]: Deactivating
+[INFO] [bash-13]: sending signal 'SIGINT' to process[bash-13]
+[INFO] [local_goal_node-12]: sending signal 'SIGINT' to process[local_goal_node-12]
+[INFO] [route_manager-11]: sending signal 'SIGINT' to process[route_manager-11]
+[INFO] [safety_node-10]: sending signal 'SIGINT' to process[safety_node-10]
+[INFO] [bev_node-9]: sending signal 'SIGINT' to process[bev_node-9]
+[INFO] [lifecycle_manager-8]: sending signal 'SIGINT' to process[lifecycle_manager-8]
+[INFO] [planner_server-7]: sending signal 'SIGINT' to process[planner_server-7]
+[INFO] [lifecycle_manager-6]: sending signal 'SIGINT' to process[lifecycle_manager-6]
+[INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+[INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[amcl-5] [INFO] [1797306402.808238454] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797306402.808374842] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1797306402.808410345] [amcl]: Deactivating
+[amcl-5] [INFO] [1797306402.808420236] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-4] [INFO] [1797306402.808282996] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797306402.808378433] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1797306402.808414342] [map_server]: Deactivating
+[map_server-4] [INFO] [1797306402.808422102] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1797306402.808311798] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797306402.808354100] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1797306402.808377595] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-8] [INFO] [1797306402.809648008] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797306402.809689611] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-8] [INFO] [1797306402.809707329] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 231, in main
+[bash-13]     rclpy.spin(node)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[bash-13]     executor.spin_once()
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[bash-13]     self._spin_once_impl(timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[bash-13]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[bash-13]     return next(self._cb_iter)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[bash-13]     wait_set.wait(timeout_nsec)
+[bash-13] KeyboardInterrupt
+[bash-13] 
+[bash-13] During handling of the above exception, another exception occurred:
+[bash-13] 
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 239, in <module>
+[bash-13]     main()
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 233, in main
+[bash-13]     node.close()
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 224, in close
+[bash-13]     self.stop('shutdown')
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 98, in stop
+[bash-13]     self.publisher.publish(Twist())
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[bash-13]     self.__publisher.publish(msg)
+[bash-13] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[bash-13] Error in sys.excepthook:
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[bash-13]     from apport.fileutils import likely_packaged, get_recent_crashes
+[bash-13]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 5, in <module>
+[bash-13]     from apport.report import Report
+[bash-13]   File "/usr/lib/python3/dist-packages/apport/report.py", line 30, in <module>
+[bash-13]     import problem_report
+[bash-13]   File "/usr/lib/python3/dist-packages/problem_report.py", line 17, in <module>
+[bash-13]     from email.mime.multipart import MIMEMultipart
+[bash-13]   File "/usr/lib/python3.10/email/mime/multipart.py", line 9, in <module>
+[bash-13]     from email.mime.base import MIMEBase
+[bash-13]   File "/usr/lib/python3.10/email/mime/base.py", line 9, in <module>
+[bash-13]     import email.policy
+[bash-13]   File "/usr/lib/python3.10/email/policy.py", line 9, in <module>
+[bash-13]     from email.headerregistry import HeaderRegistry as HeaderRegistry
+[bash-13]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[bash-13]   File "<frozen importlib._bootstrap>", line 1002, in _find_and_load_unlocked
+[bash-13]   File "<frozen importlib._bootstrap>", line 945, in _find_spec
+[bash-13]   File "<frozen importlib._bootstrap_external>", line 1439, in find_spec
+[bash-13]   File "<frozen importlib._bootstrap_external>", line 1411, in _get_spec
+[bash-13]   File "<frozen importlib._bootstrap_external>", line 1544, in find_spec
+[bash-13]   File "<frozen importlib._bootstrap_external>", line 147, in _path_stat
+[bash-13] KeyboardInterrupt
+[bash-13] 
+[bash-13] Original exception was:
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 231, in main
+[bash-13]     rclpy.spin(node)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[bash-13]     executor.spin_once()
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[bash-13]     self._spin_once_impl(timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[bash-13]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 101, in main
+[local_goal_node-12]     rclpy.spin(node)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[local_goal_node-12]     executor.spin_once()
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[local_goal_node-12]     self._spin_once_impl(timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[local_goal_node-12]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[local_goal_node-12]     return next(self._cb_iter)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[local_goal_node-12]     wait_set.wait(timeout_nsec)
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] During handling of the above exception, another exception occurred:
+[local_goal_node-12] 
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node", line 33, in <module>
+[local_goal_node-12]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'local_goal_node')())
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 103, in main
+[local_goal_node-12]     node.on_reset(None)
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 48, in on_reset
+[local_goal_node-12]     self.publish_status(self.tracker.invalid_status('reset'))
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 44, in publish_status
+[local_goal_node-12]     self.status_pub.publish(String(data=json.dumps(status, allow_nan=False)))
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[local_goal_node-12]     self.__publisher.publish(msg)
+[local_goal_node-12] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[local_goal_node-12] Error in sys.excepthook:
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[local_goal_node-12]     from apport.fileutils import likely_packaged, get_recent_crashes
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 5, in <module>
+[local_goal_node-12]     from apport.report import Report
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport/report.py", line 15, in <module>
+[bash-13]     return next(self._cb_iter)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[bash-13]     wait_set.wait(timeout_nsec)
+[bash-13] KeyboardInterrupt
+[bash-13] 
+[bash-13] During handling of the above exception, another exception occurred:
+[bash-13] 
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 239, in <module>
+[bash-13]     main()
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 233, in main
+[bash-13]     node.close()
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 224, in close
+[bash-13]     self.stop('shutdown')
+[bash-13]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 98, in stop
+[bash-13]     self.publisher.publish(Twist())
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[bash-13]     self.__publisher.publish(msg)
+[bash-13] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[local_goal_node-12]     import xml.dom, xml.dom.minidom
+[local_goal_node-12]   File "/usr/lib/python3.10/xml/dom/minidom.py", line 462, in <module>
+[local_goal_node-12]     defproperty(Attr, "isId",       doc="True if this attribute is an ID.")
+[local_goal_node-12]   File "/usr/lib/python3.10/xml/dom/minicompat.py", line 102, in defproperty
+[local_goal_node-12]     get = getattr(klass, ("_get_" + name))
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] Original exception was:
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 101, in main
+[local_goal_node-12]     rclpy.spin(node)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[local_goal_node-12]     executor.spin_once()
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[local_goal_node-12]     self._spin_once_impl(timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[local_goal_node-12]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[local_goal_node-12]     return next(self._cb_iter)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[local_goal_node-12]     wait_set.wait(timeout_nsec)
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] During handling of the above exception, another exception occurred:
+[local_goal_node-12] 
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node", line 33, in <module>
+[local_goal_node-12]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'local_goal_node')())
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 103, in main
+[local_goal_node-12]     node.on_reset(None)
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 48, in on_reset
+[local_goal_node-12]     self.publish_status(self.tracker.invalid_status('reset'))
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 44, in publish_status
+[local_goal_node-12]     self.status_pub.publish(String(data=json.dumps(status, allow_nan=False)))
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[local_goal_node-12]     self.__publisher.publish(msg)
+[local_goal_node-12] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[route_manager-11] Exception ignored in: <function _get_module_lock.<locals>.cb at 0x704b924748b0>
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "<frozen importlib._bootstrap>", line 198, in cb
+[route_manager-11] KeyboardInterrupt: 
+[safety_node-10] [INFO] [1797306402.812865530] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bev_node-9] [INFO] [1797306402.814318566] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797306402.818747542] [map_server]: Cleaning up
+[map_server-4] [INFO] [1797306402.818797070] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1797306402.818874603] [amcl]: Cleaning up
+[robot_state_publisher-2] [INFO] [1797306402.821025999] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797306402.821424763] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797306402.822712477] [map_server]: Destroying
+[lifecycle_manager-8] [INFO] [1797306402.823678800] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797306402.825352777] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[amcl-5] [INFO] [1797306402.829538937] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1797306402.833321081] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797306402.836609512] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-5] [INFO] [1797306402.836999801] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797306402.839026478] [amcl]: Destroying
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 157, in main
+[route_manager-11]     rclpy.spin(node)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_manager-11]     executor.spin_once()
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_manager-11]     self._spin_once_impl(timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[route_manager-11]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_manager-11]     return next(self._cb_iter)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[route_manager-11]     wait_set.wait(timeout_nsec)
+[route_manager-11] KeyboardInterrupt
+[route_manager-11] 
+[route_manager-11] During handling of the above exception, another exception occurred:
+[route_manager-11] 
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager", line 33, in <module>
+[route_manager-11]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'route_manager')())
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 159, in main
+[route_manager-11]     node.on_reset(None)
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 57, in on_reset
+[route_manager-11]     self.clear_path('reset')
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 48, in clear_path
+[route_manager-11]     self.publisher.publish(message)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[route_manager-11]     self.__publisher.publish(msg)
+[route_manager-11] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2345994]
+[INFO] [safety_node-10]: process has finished cleanly [pid 2346060]
+[INFO] [bev_node-9]: process has finished cleanly [pid 2346014]
+[INFO] [lifecycle_manager-8]: process has finished cleanly [pid 2346006]
+[INFO] [map_server-4]: process has finished cleanly [pid 2345998]
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 2346002]
+[INFO] [amcl-5]: process has finished cleanly [pid 2346000]
+[INFO] [gzserver-1]: process has finished cleanly [pid 2345992]
+[ERROR] [local_goal_node-12]: process has died [pid 2346074, exit code 1, cmd '/home/qiqi/ros2/ROS2proj/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node --ros-args -r __node:=local_goal_node --params-file /tmp/launch_params_w8ws5qzh'].
+[ERROR] [route_manager-11]: process has died [pid 2346069, exit code 1, cmd '/home/qiqi/ros2/ROS2proj/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager --ros-args -r __node:=route_manager --params-file /tmp/launch_params_3guc7lcj'].
+[ERROR] [bash-13]: process has died [pid 2346079, exit code 1, cmd 'bash /home/qiqi/ros2/ROS2proj/training/scripts/run_policy.sh ppo_v2_recommended -p goal_mode:=local -p require_navigation_status:=true -p goal_stop_radius:=0.3 -p goal_hold_seconds:=1.0'].
+[planner_server-7] [INFO] [1797306403.773003572] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797306403.773058215] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797306403.783564608] [planner_server]: Cleaning up
+[planner_server-7] [INFO] [1797306403.786219757] [global_costmap.global_costmap]: Cleaning up
+[planner_server-7] [INFO] [1797306403.787802377] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797306403.787871013] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797306403.789666786] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797306403.790213681] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797306403.790852403] [global_costmap.global_costmap]: Destroying
+[planner_server-7] [INFO] [1797306403.793335321] [planner_server]: Destroying
+[INFO] [planner_server-7]: process has finished cleanly [pid 2346004]

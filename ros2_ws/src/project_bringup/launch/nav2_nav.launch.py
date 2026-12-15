@@ -28,7 +28,8 @@ def generate_launch_description():
     initial_yaw = LaunchConfiguration('initial_yaw')
 
     wpr_share = get_package_share_directory('wpr_simulation2')
-    map_yaml = os.path.join(wpr_share, 'maps', 'map.yaml')
+    default_map_yaml = os.path.join(wpr_share, 'maps', 'map.yaml')
+    map_yaml = LaunchConfiguration('map_yaml')
     nav2_params = os.path.join(wpr_share, 'config', 'nav2_params.yaml')
 
     simulation = IncludeLaunchDescription(
@@ -39,6 +40,8 @@ def generate_launch_description():
             'pose_x': LaunchConfiguration('pose_x'),
             'pose_y': LaunchConfiguration('pose_y'),
             'pose_yaw': LaunchConfiguration('pose_yaw'),
+            'world': LaunchConfiguration('world'),
+            'furniture': LaunchConfiguration('furniture'),
             'use_sim_time': 'true',
         }.items())
 
@@ -190,6 +193,9 @@ def generate_launch_description():
         DeclareLaunchArgument('pose_x', default_value='-6.0'),
         DeclareLaunchArgument('pose_y', default_value='-0.5'),
         DeclareLaunchArgument('pose_yaw', default_value='0.0'),
+        DeclareLaunchArgument('world', default_value=os.path.join(wpr_share, 'worlds', 'robocup_home.world')),
+        DeclareLaunchArgument('furniture', default_value='true'),
+        DeclareLaunchArgument('map_yaml', default_value=default_map_yaml),
         # AMCL must start where the robot was spawned; for the course spawn pose
         # on the map edge, keep initial_x slightly inside the map, matching
         # ppo_nav.launch.py so both stacks localise from the same pose.

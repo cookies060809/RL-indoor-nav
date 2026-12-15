@@ -1,0 +1,87 @@
+{
+  "tag": "vacuum_cross_ppo",
+  "stack": "ppo",
+  "model_id": null,
+  "date": "2026-12-15T08:50:40+00:00",
+  "git_commit": "2f19ebd",
+  "criteria": {
+    "goal_radius_m": 0.3,
+    "hold_seconds": 1.0,
+    "spawn_tolerance_m": 0.5,
+    "launch_retries": 1,
+    "source": "TF map->base_footprint, identical rule for both stacks, then re-measured against `gz model -m wpb_home -p`"
+  },
+  "obstacle_route": "3.0,-2.0;3.0,-1.5;3.0,-1.0;3.7,-1.0",
+  "obstacle_model": "/home/qiqi/ros2/ROS2proj/ros2_ws/src/project_bringup/models/robot_vacuum/model.sdf",
+  "world": null,
+  "map_yaml": null,
+  "furniture": "true",
+  "aggregate": {
+    "episodes": 1,
+    "reached": 1,
+    "success_rate": 1.0,
+    "reached_confirmed_in_gazebo": 1,
+    "success_rate_confirmed": 1.0,
+    "map_only_successes": [],
+    "mean_sim_seconds_reached": 19.1,
+    "mean_sim_seconds_all": 19.1,
+    "mean_path_length_map_m": 3.4,
+    "mean_path_length_odom_m": 3.39,
+    "mean_path_efficiency": 1.091,
+    "mean_world_to_map_offset_m": 0.0,
+    "max_world_to_map_offset_m": 0.0,
+    "mean_spawn_world_offset_m": 0.0,
+    "max_spawn_world_offset_m": 0.0,
+    "mean_spawn_map_offset_m": 0.0,
+    "max_spawn_map_offset_m": 0.0,
+    "failed_launch": 0,
+    "retried_episodes": 0,
+    "mean_final_distance_m": 0.245,
+    "mean_final_distance_world_m": 0.14,
+    "episodes_with_contact": 0,
+    "episodes_with_safety_intervention": 1,
+    "total_safety_interventions": 17,
+    "reasons": {
+      "goal_reached": 1
+    }
+  },
+  "results": [
+    {
+      "start_map": [
+        0.8,
+        -1.5,
+        0.0
+      ],
+      "goal_map": [
+        4.5,
+        -1.5
+      ],
+      "reached": true,
+      "reason": "goal_reached",
+      "reported_reached": true,
+      "sim_seconds": 19.1,
+      "path_length_m": 3.39,
+      "path_length_map_m": 3.4,
+      "final_distance_m": 0.245,
+      "safety_interventions": 17,
+      "intervention_samples": 28,
+      "escape_samples": 0,
+      "goal_hold_samples": 9,
+      "tracking_samples": 169,
+      "stopped_samples": 43,
+      "goal_republishes": 0,
+      "mean_cmd_v": 0.175,
+      "min_obstacle_distance_m": 0.414,
+      "contact_samples": 0,
+      "straight_line_m": 3.7,
+      "world_to_map_offset_m": 0.0,
+      "final_distance_world_m": 0.14,
+      "spawn_world_offset_m": 0.0,
+      "spawn_map_offset_m": 0.0,
+      "launch_attempts": 1,
+      "reached_world": true,
+      "id": "ep_00_s+0.8_-1.5_g+4.5_-1.5",
+      "csv": "experiments/multi_map/vacuum_cross_ppo/ep_00_s+0.8_-1.5_g+4.5_-1.5.csv"
+    }
+  ]
+}

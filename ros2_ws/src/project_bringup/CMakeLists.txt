@@ -3,6 +3,6 @@ project(project_bringup)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY launch rviz models scripts DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY launch rviz models scripts worlds DESTINATION share/${PROJECT_NAME})
 
 ament_package()

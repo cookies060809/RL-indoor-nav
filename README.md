@@ -2,6 +2,10 @@
 
 本分支为 **develop（v2 开发）**。按约定 main 保持在 `59783f2`，v1 模型与固定前视行为作为对照保留；v2 的代码修复和后续实验只提交到 develop。当前居家地图实测未显示 v2 相对 v1 的明显优势。分支使用和本次修改见 [v2 开发说明](docs/v2开发说明.md)。
 
+## 2026-12-15：多地图泛化与动态障碍实测
+
+新增两张自建地图（`rooms_narrow` 四房间窄门、`clutter_open` 开放杂物）与宠物狗/扫地机器人移动障碍模型，在 Gazebo 内按主表同一口径对比 PPO 与 Nav2：两张新图 PPO 10/10、Nav2 9/10（Nav2 在 `rooms_narrow` 一组门口超时）；动态障碍四个回合均 0 接触、安全层按住 2.2–2.9 s 后通过。完整数据、逐组结果、口径说明与复现命令见 [多地图与动态障碍评测](docs/多地图与动态障碍评测.md)，轨迹图在 `experiments/figures/multi_map_*.png` 与 `experiments/figures/dynamic_obstacle_cross.png`。
+
 ## 2026-11-15：yy v2 集成与重训
 
 居家地图默认模型已改为 `ppo_v2_recommended`。新 96 个二维任务成功 95 个，旧 main 整栈成功 82 个；均无碰撞。前视目标和运行逻辑贡献了主要成功率提升，本次微调进一步减少安全干预。Windows 通过 89 项 Python 测试、21 个 C++ BEV 样例及 1,200 个安全核对照。Ubuntu 22.04 + Gazebo 11 已完成新版闭环验收：居家目标到点、多目标与 reset、Nav2 回归均通过，Linux 91 项测试、11 个 BEV 样例和 1,200 组安全核对照通过，数据见 [linux_gazebo.json](experiments/ppo_v2/verification/linux_gazebo.json)。
