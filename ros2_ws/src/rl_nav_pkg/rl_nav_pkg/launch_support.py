@@ -1,4 +1,5 @@
 """Launch runtime components from the selected model's actual configuration."""
+import os
 from launch.actions import ExecuteProcess
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
@@ -17,6 +18,12 @@ def runtime_nodes(context, navigation=False):
     nodes = [Node(package='bev_pkg', executable='bev_node', name='bev_node', output='screen', parameters=[bev]),
              Node(package='safety_pkg', executable='safety_node', name='safety_node', output='screen', parameters=[safety])]
     if navigation:
+        if 'NAV_LOOKAHEAD_M' in os.environ:
+            distance = float(os.environ['NAV_LOOKAHEAD_M'])
+            if distance not in (0.8, 1.2):
+                raise ValueError('Expected NAV_LOOKAHEAD_M=0.8 or 1.2')
+            local['lookahead'] = distance
+            print(f'[review] model={model_id} lookahead={distance} m', flush=True)
         nodes.extend([
             Node(package='rl_nav_pkg', executable='route_manager', name='route_manager', output='screen', parameters=[{'use_sim_time': True}]),
             Node(package='rl_nav_pkg', executable='local_goal_node', name='local_goal_node', output='screen', parameters=[local])])

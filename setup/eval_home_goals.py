@@ -195,10 +195,8 @@ class Recorder(Node):
         msg.pose.position.x = float(x)
         msg.pose.position.y = float(y)
         msg.pose.orientation.w = 1.0
-        for _ in range(3):
-            msg.header.stamp = self.get_clock().now().to_msg()
-            self.goal_pub.publish(msg)
-            self.spin(0.5)
+        msg.header.stamp = self.get_clock().now().to_msg()
+        self.goal_pub.publish(msg)
 
     def spin(self, seconds):
         end = time.monotonic() + seconds
@@ -253,30 +251,25 @@ def stack_pids():
     return found
 
 
-def reap_stacks(label):
-    """Kill stack processes orphaned by an interrupted episode.
-
-    A leaked policy node keeps publishing zero onto /cmd_vel_rl, so the base obeys
-    two publishers at once and every later episode crawls at a third of the speed
-    and times out for a reason that has nothing to do with the policy.
-    """
-    victims = stack_pids()
-    if not victims:
-        return 0
-    for group in set(victims.values()):
-        try:
-            os.killpg(group, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-    time.sleep(3.0)
-    for group in set(stack_pids().values()):
-        try:
-            os.killpg(group, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-    time.sleep(1.0)
-    print(f'   reaped {len(victims)} leftover stack processes ({label})', flush=True)
-    return len(victims)
+def reap_stacks(label, owned_groups=()):
+    """Limit cleanup to this episode and refuse to disturb pre-existing jobs."""
+    groups = set(owned_groups)
+    victims = set(stack_pids().values())
+    if not groups:
+        if victims:
+            raise RuntimeError(f'Existing ROS/Gazebo sessions detected: {sorted(victims)}. '
+                               'Use an idle VM. No existing processes were stopped.')
+        return
+    for sig, delay in ((signal.SIGTERM, 3.0), (signal.SIGKILL, 1.0)):
+        targets = groups.intersection(stack_pids().values())
+        if not targets:
+            break
+        for group in targets:
+            try:
+                os.killpg(group, sig)
+            except ProcessLookupError:
+                pass
+        time.sleep(delay)
 
 
 def stop_process(proc):
@@ -299,7 +292,7 @@ def stop_process(proc):
 def stop_stack(proc, obstacle_proc):
     stop_process(obstacle_proc)
     stop_process(proc)
-    reap_stacks('after episode')
+    reap_stacks('after episode', [p.pid for p in (proc, obstacle_proc) if p is not None])
     time.sleep(1.0)
 
 
@@ -395,8 +388,6 @@ def run_episode(start, goal, log_path, args):
             obstacle_proc, obstacle_log = start_obstacle(
                 args.obstacle_route, args.obstacle_speed, args.obstacle_dwell,
                 args.obstacle_cycles, start[2], args.obstacle_model)
-        node.send_goal(*goal)
-
         dt = 0.1
         start_wall = time.monotonic()
         start_sim = node.get_clock().now().nanoseconds / 1e9
@@ -405,7 +396,11 @@ def run_episode(start, goal, log_path, args):
         last_map = origin
         path = 0.0
         path_map = 0.0
-        hold = 0.0
+        hold_since = None
+        previous_sim = intervention_s = stale_s = 0.0
+        previous_reason = ''
+        next_retry = args.retry_after
+        node.send_goal(*goal)
         first_status = True
         speed_sum = 0.0
         speed_samples = 0
@@ -413,10 +408,22 @@ def run_episode(start, goal, log_path, args):
             node.spin(dt)
             elapsed_wall = time.monotonic() - start_wall
             elapsed_sim = node.get_clock().now().nanoseconds / 1e9 - start_sim
+            delta = elapsed_sim - previous_sim
+            if delta < 0:
+                result['reason'] = 'clock_reset'
+                return result
+            if previous_reason in ('braking_sweep', 'braking', 'footprint_overlap', 'clearance',
+                                   'no_valid_scan', 'sensor_timeout') or previous_reason.startswith('scan_unknown_'):
+                intervention_s += delta
+            if previous_reason == 'command_stale':
+                stale_s += delta
+            previous_reason = node.safety.get('reason') or ''
+            previous_sim = elapsed_sim
             if node.odom and last:
                 path += math.dist(node.odom, last)
             last = node.odom
             pose = node.map_pose()
+            distance = None
             obstacle_distance = None
             if pose:
                 path_map += math.dist(pose, last_map)
@@ -470,17 +477,19 @@ def run_episode(start, goal, log_path, args):
             if nav.get('reached'):
                 result['reported_reached'] = True
             if distance is not None and distance <= args.goal_radius:
-                hold += dt
-                if hold >= args.hold_seconds:
+                if hold_since is None:
+                    hold_since = elapsed_sim
+                if elapsed_sim - hold_since >= args.hold_seconds - 1e-8:
                     result.update(reached=True, reason='goal_reached')
                     break
             else:
-                hold = 0.0
+                hold_since = None
             # Nav2 drops a goal published before bt_navigator is configured, so
             # republish while the robot is still where it started.
             moved = math.dist(pose, origin) if pose else 0.0
-            if (elapsed_sim > args.retry_after and moved < 0.1
+            if (elapsed_sim >= next_retry and moved < 0.1 and path < 0.1
                     and result['goal_republishes'] < args.goal_retries):
+                next_retry = elapsed_sim + args.retry_after
                 result['goal_republishes'] += 1
                 node.send_goal(*goal)
             if elapsed_sim > args.sim_timeout or elapsed_wall > args.wall_timeout:
@@ -490,6 +499,8 @@ def run_episode(start, goal, log_path, args):
             if proc.poll() is not None:
                 result['reason'] = 'stack_exited'
                 break
+        result['safety_sim_s_est'] = round(intervention_s, 3)
+        result['stale_sim_s_est'] = round(stale_s, 3)
         result['sim_seconds'] = round(elapsed_sim, 2)
         result['path_length_m'] = round(path, 2)
         result['path_length_map_m'] = round(path_map, 2)
@@ -503,7 +514,7 @@ def run_episode(start, goal, log_path, args):
             node.spin(0.8)
         if world:
             result['final_distance_world_m'] = round(sorted(world)[len(world) // 2], 3)
-            result['reached_world'] = result['final_distance_world_m'] <= args.goal_radius
+            result['reached_world'] = sorted(world)[len(world) // 2] <= args.goal_radius
         if result['min_obstacle_distance_m'] is not None:
             result['min_obstacle_distance_m'] = round(result['min_obstacle_distance_m'], 3)
         result['safety_interventions'] = int(node.safety.get('interventions', 0) or 0)
@@ -545,6 +556,10 @@ def aggregate(results):
         'reached_confirmed_in_gazebo': len(both),
         'success_rate_confirmed': round(len(both) / len(results), 4) if results else 0.0,
         'map_only_successes': [r['id'] for r in reached if not r['reached_world']],
+        'mean_sim_seconds_confirmed': round(
+            sum(r['sim_seconds'] for r in both) / len(both), 3) if both else None,
+        'mean_path_odom_m_confirmed': round(
+            sum(r['path_length_m'] for r in both) / len(both), 3) if both else None,
         'mean_sim_seconds_reached': round(
             sum(r['sim_seconds'] for r in reached) / len(reached), 2) if reached else None,
         'mean_sim_seconds_all': round(
@@ -573,7 +588,10 @@ def aggregate(results):
         'mean_final_distance_world_m': round(
             sum(r['final_distance_world_m'] or 0.0 for r in results) / len(results), 3)
         if results else None,
-        'episodes_with_contact': sum(1 for r in results if r['contact_samples']),
+        'episodes_with_obstacle_data': sum(r['min_obstacle_distance_m'] is not None for r in results),
+        'episodes_with_contact': (sum(1 for r in results if r['contact_samples'])
+                                  if results and all(r['min_obstacle_distance_m'] is not None
+                                                     for r in results) else None),
         'episodes_with_safety_intervention': sum(1 for r in results if r['safety_interventions']),
         'total_safety_interventions': sum(r['safety_interventions'] for r in results),
         'reasons': {reason: sum(1 for r in results if r['reason'] == reason)
@@ -663,6 +681,8 @@ def main():
         rclpy.shutdown()
     summary = {
         'tag': args.tag,
+        'protocol': 'first_goal_sim_hold_v1',
+        'lookahead_override_m': os.environ.get('NAV_LOOKAHEAD_M') if args.stack == 'ppo' else None,
         'stack': args.stack,
         'model_id': args.model_id,
         'date': datetime.now(timezone.utc).isoformat(timespec='seconds'),
