@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 import rclpy
 import tf2_ros
 from geometry_msgs.msg import PoseStamped, Twist
+from lifecycle_msgs.srv import GetState
 from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
@@ -42,6 +43,10 @@ READY_SECONDS = {'ppo': 120.0, 'nav2': 150.0}
 # the other means it came up somewhere else.
 RETRY_REASONS = frozenset(('stack_not_ready', 'stack_exited', 'spawn_offset'))
 ROBOT_MODEL = 'wpb_home'
+NAV2_LIFECYCLE_NODES = ('controller_server', 'smoother_server', 'planner_server',
+                        'behavior_server', 'bt_navigator', 'waypoint_follower',
+                        'velocity_smoother')
+LIFECYCLE_ACTIVE = 3
 
 
 def gz_world_pose():
@@ -113,7 +118,7 @@ def parse_points(text, with_yaw):
 
 
 class Recorder(Node):
-    def __init__(self):
+    def __init__(self, nav2_check=False):
         super().__init__('eval_recorder', parameter_overrides=[])
         self.set_parameters([rclpy.parameter.Parameter(
             'use_sim_time', rclpy.Parameter.Type.BOOL, True)])
@@ -143,6 +148,11 @@ class Recorder(Node):
         self.create_subscription(PoseStamped, '/obstacle/pose', self.on_obstacle, 10)
         self.goal_pub = self.create_publisher(PoseStamped, '/goal_pose', 10)
         self.reset_pub = self.create_publisher(Empty, '/policy_reset', 10)
+        self.lifecycle_clients = {}
+        if nav2_check:
+            self.lifecycle_clients = {
+                name: self.create_client(GetState, f'/{name}/get_state')
+                for name in NAV2_LIFECYCLE_NODES}
 
     def on_odom(self, m):
         self.odom = (m.pose.pose.position.x, m.pose.pose.position.y)
@@ -188,6 +198,23 @@ class Recorder(Node):
                 tf2_ros.ConnectivityException):
             return None
         return tf.transform.translation.x, tf.transform.translation.y
+
+    def nav2_active(self):
+        """True only when every Nav2 lifecycle node reports ACTIVE."""
+        if not self.lifecycle_clients:
+            return True
+        for name, client in self.lifecycle_clients.items():
+            if not client.service_is_ready():
+                return False
+            future = client.call_async(GetState.Request())
+            deadline = time.monotonic() + 0.5
+            while not future.done() and time.monotonic() < deadline:
+                rclpy.spin_once(self, timeout_sec=0.02)
+            if not future.done() or future.result() is None:
+                return False
+            if future.result().current_state.id != LIFECYCLE_ACTIVE:
+                return False
+        return True
 
     def send_goal(self, x, y):
         msg = PoseStamped()
@@ -322,7 +349,7 @@ def run_episode(start, goal, log_path, args):
     # `Time()` lookup with the previous stack's pose, because that transform is
     # stamped later in the restarted sim clock, and every map-based number then
     # freezes on the old pose until the cache ages out.
-    node = Recorder()
+    node = Recorder(nav2_check=(args.stack == 'nav2'))
     log = open(log_path, 'w', encoding='utf-8')
     command = ['bash', os.path.join(ROOT, 'setup', STACK_SCRIPT[args.stack]),
                'rviz:=false', 'gui:=false',
@@ -384,6 +411,20 @@ def run_episode(start, goal, log_path, args):
             # different route and the goal is a different goal.
             result['reason'] = 'spawn_offset'
             return result
+        if args.stack == 'nav2':
+            # A goal sent while bt_navigator is still configuring is dropped, and
+            # lifecycle_manager can abort bringup on a transient get_state timeout.
+            nav_deadline = time.monotonic() + 30.0
+            while time.monotonic() < nav_deadline:
+                if proc.poll() is not None:
+                    result['reason'] = 'stack_exited'
+                    return result
+                if node.nav2_active():
+                    break
+                node.spin(0.5)
+            else:
+                result['reason'] = 'stack_not_ready'
+                return result
         if args.obstacle_route:
             obstacle_proc, obstacle_log = start_obstacle(
                 args.obstacle_route, args.obstacle_speed, args.obstacle_dwell,

@@ -1,0 +1,379 @@
+{
+  "directory": "experiments/review_20261217_172237/diagnostics/task19_candidate",
+  "summary": {
+    "start": [
+      2.4,
+      -2.9,
+      0.0
+    ],
+    "goal": [
+      -3.5,
+      -2.0
+    ],
+    "stack": "ppo",
+    "model_id": "ppo_s103_500k",
+    "lookahead": "0.8",
+    "spawn_world_offset_m": 0.0,
+    "spawn_map_offset_m": 0.0,
+    "world_to_map_offset_m": 0.0,
+    "reason": "goal_reached",
+    "sim_seconds": 28.7,
+    "final_map": [
+      -3.489932074724337,
+      -1.788004698860607
+    ],
+    "final_world": [
+      -3.47209,
+      -1.8325
+    ],
+    "final_distance_map": 0.212,
+    "final_distance_world": 0.17,
+    "safety_interventions": 0
+  },
+  "publishers": {
+    "ready": {
+      "/scan": {
+        "count": 1,
+        "nodes": [
+          "//gazebo_ros_laser_link_controller"
+        ]
+      },
+      "/odom": {
+        "count": 1,
+        "nodes": [
+          "//base_controller"
+        ]
+      },
+      "/tf": {
+        "count": 3,
+        "nodes": [
+          "//amcl",
+          "//base_controller",
+          "//robot_state_publisher"
+        ]
+      },
+      "/global_path": {
+        "count": 1,
+        "nodes": [
+          "//route_manager"
+        ]
+      },
+      "/local_goal": {
+        "count": 1,
+        "nodes": [
+          "//local_goal_node"
+        ]
+      },
+      "/cmd_vel_rl": {
+        "count": 1,
+        "nodes": [
+          "//policy_node"
+        ]
+      },
+      "/cmd_vel": {
+        "count": 1,
+        "nodes": [
+          "//safety_node"
+        ]
+      },
+      "/safety/status": {
+        "count": 1,
+        "nodes": [
+          "//safety_node"
+        ]
+      },
+      "/amcl_pose": {
+        "count": 1,
+        "nodes": [
+          "//amcl"
+        ]
+      },
+      "/goal_pose": {
+        "count": 1,
+        "nodes": [
+          "//diagnostic_recorder"
+        ]
+      },
+      "/policy_observation": {
+        "count": 1,
+        "nodes": [
+          "//bev_node"
+        ]
+      },
+      "/navigation/status": {
+        "count": 1,
+        "nodes": [
+          "//local_goal_node"
+        ]
+      },
+      "/planning/status": {
+        "count": 1,
+        "nodes": [
+          "//route_manager"
+        ]
+      }
+    },
+    "after": {
+      "/scan": {
+        "count": 1,
+        "nodes": [
+          "//gazebo_ros_laser_link_controller"
+        ]
+      },
+      "/odom": {
+        "count": 1,
+        "nodes": [
+          "//base_controller"
+        ]
+      },
+      "/tf": {
+        "count": 3,
+        "nodes": [
+          "//amcl",
+          "//base_controller",
+          "//robot_state_publisher"
+        ]
+      },
+      "/global_path": {
+        "count": 1,
+        "nodes": [
+          "//route_manager"
+        ]
+      },
+      "/local_goal": {
+        "count": 1,
+        "nodes": [
+          "//local_goal_node"
+        ]
+      },
+      "/cmd_vel_rl": {
+        "count": 1,
+        "nodes": [
+          "//policy_node"
+        ]
+      },
+      "/cmd_vel": {
+        "count": 1,
+        "nodes": [
+          "//safety_node"
+        ]
+      },
+      "/safety/status": {
+        "count": 1,
+        "nodes": [
+          "//safety_node"
+        ]
+      },
+      "/amcl_pose": {
+        "count": 1,
+        "nodes": [
+          "//amcl"
+        ]
+      },
+      "/goal_pose": {
+        "count": 1,
+        "nodes": [
+          "//diagnostic_recorder"
+        ]
+      },
+      "/policy_observation": {
+        "count": 1,
+        "nodes": [
+          "//bev_node"
+        ]
+      },
+      "/navigation/status": {
+        "count": 1,
+        "nodes": [
+          "//local_goal_node"
+        ]
+      },
+      "/planning/status": {
+        "count": 1,
+        "nodes": [
+          "//route_manager"
+        ]
+      }
+    }
+  },
+  "map_vs_world_m": {
+    "max": 0.1831,
+    "mean": 0.1253
+  },
+  "tf_age_s": {
+    "min": -0.087,
+    "max": 0.013
+  },
+  "map_odom_offset_m": {
+    "x_range": [
+      -0.038,
+      0.063
+    ],
+    "y_range": [
+      0.0,
+      0.12
+    ]
+  },
+  "local_goal_clearance_m": {
+    "min": 0.48,
+    "samples_below_footprint": 0,
+    "samples": 48
+  },
+  "global_path_min_clearance_m": 0.36,
+  "path_snapshots_below_footprint": 0,
+  "path_summaries": [
+    {
+      "sim": 0.1,
+      "stamp": 275.929,
+      "poses": 474,
+      "min_clearance_m": 0.45,
+      "min_clearance_pose": [
+        1.072809290152577,
+        -1.4522069362802759
+      ]
+    },
+    {
+      "sim": 2.5,
+      "stamp": 277.929,
+      "poses": 478,
+      "min_clearance_m": 0.36,
+      "min_clearance_pose": [
+        2.6699998062103987,
+        -2.650000030845404
+      ]
+    },
+    {
+      "sim": 4.3,
+      "stamp": 280.029,
+      "poses": 441,
+      "min_clearance_m": 0.48,
+      "min_clearance_pose": [
+        1.0666047614826653,
+        -1.4140019810795357
+      ]
+    },
+    {
+      "sim": 6.7,
+      "stamp": 282.129,
+      "poses": 403,
+      "min_clearance_m": 0.48,
+      "min_clearance_pose": [
+        1.0770115605664614,
+        -1.41445448045907
+      ]
+    },
+    {
+      "sim": 8.5,
+      "stamp": 284.229,
+      "poses": 365,
+      "min_clearance_m": 0.48,
+      "min_clearance_pose": [
+        1.0785198918315757,
+        -1.4199872409555203
+      ]
+    },
+    {
+      "sim": 10.9,
+      "stamp": 286.329,
+      "poses": 331,
+      "min_clearance_m": 0.466,
+      "min_clearance_pose": [
+        0.9599998444318771,
+        -1.450000057667494
+      ]
+    },
+    {
+      "sim": 12.7,
+      "stamp": 288.429,
+      "poses": 291,
+      "min_clearance_m": 0.598,
+      "min_clearance_pose": [
+        -2.9663171301860274,
+        -1.2403623822995504
+      ]
+    },
+    {
+      "sim": 15.1,
+      "stamp": 290.529,
+      "poses": 254,
+      "min_clearance_m": 0.598,
+      "min_clearance_pose": [
+        -1.179644730546073,
+        -1.241613908150483
+      ]
+    },
+    {
+      "sim": 16.9,
+      "stamp": 292.629,
+      "poses": 217,
+      "min_clearance_m": 0.6,
+      "min_clearance_pose": [
+        -3.2688707580669814,
+        -1.4517118648802088
+      ]
+    },
+    {
+      "sim": 19.4,
+      "stamp": 294.729,
+      "poses": 183,
+      "min_clearance_m": 0.607,
+      "min_clearance_pose": [
+        -3.299781707083099,
+        -1.4852734943790713
+      ]
+    },
+    {
+      "sim": 21.1,
+      "stamp": 296.829,
+      "poses": 146,
+      "min_clearance_m": 0.618,
+      "min_clearance_pose": [
+        -3.382296124794422,
+        -1.6607233195590245
+      ]
+    },
+    {
+      "sim": 23.5,
+      "stamp": 298.929,
+      "poses": 112,
+      "min_clearance_m": 0.648,
+      "min_clearance_pose": [
+        -3.4177707486352915,
+        -1.667620902412664
+      ]
+    },
+    {
+      "sim": 25.2,
+      "stamp": 301.029,
+      "poses": 74,
+      "min_clearance_m": 0.641,
+      "min_clearance_pose": [
+        -3.4182237057784874,
+        -1.69796582666116
+      ]
+    },
+    {
+      "sim": 27.5,
+      "stamp": 303.129,
+      "poses": 36,
+      "min_clearance_m": 0.631,
+      "min_clearance_pose": [
+        -3.3300000596791506,
+        -1.5400000556558373
+      ]
+    },
+    {
+      "sim": 29.4,
+      "stamp": 305.229,
+      "poses": 14,
+      "min_clearance_m": 0.72,
+      "min_clearance_pose": [
+        -3.4800000563263893,
+        -1.810000049620867
+      ]
+    }
+  ],
+  "first_intervention_window": [],
+  "first_intervention_index": null,
+  "intervention_reasons": []
+}

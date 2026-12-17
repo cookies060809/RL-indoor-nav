@@ -1,0 +1,242 @@
+{
+  "directory": "/home/qiqi/ros2/ROS2proj_review/experiments/review_20261217_172237",
+  "paired_csv": "/home/qiqi/ros2/ROS2proj_review/experiments/review_20261217_172237/paired.csv",
+  "runs": {
+    "base": {
+      "episodes": 32,
+      "confirmed": 31,
+      "success_rate_confirmed": 0.9688,
+      "tf_reached": 32,
+      "world_reached": 31,
+      "tf_only_successes": [
+        "home:12"
+      ],
+      "reasons": {
+        "goal_reached": 32
+      },
+      "timeout_rate": 0.0,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 33.381,
+      "mean_path_confirmed_m": 8.066,
+      "mean_path_efficiency_confirmed": 0.819,
+      "mean_final_distance_world_m": 0.186,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 6,
+      "total_safety_interventions": 75,
+      "intervention_samples": 176,
+      "intervention_duration_s": 19.4,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 3
+    },
+    "candidate": {
+      "episodes": 32,
+      "confirmed": 30,
+      "success_rate_confirmed": 0.9375,
+      "tf_reached": 31,
+      "world_reached": 30,
+      "tf_only_successes": [
+        "home:12"
+      ],
+      "reasons": {
+        "goal_reached": 31,
+        "timeout": 1
+      },
+      "timeout_rate": 0.0312,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 33.173,
+      "mean_path_confirmed_m": 8.287,
+      "mean_path_efficiency_confirmed": 0.805,
+      "mean_final_distance_world_m": 0.183,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 2,
+      "intervention_samples": 2471,
+      "intervention_duration_s": 0.0,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 1
+    },
+    "nav2": {
+      "episodes": 32,
+      "confirmed": 30,
+      "success_rate_confirmed": 0.9375,
+      "tf_reached": 31,
+      "world_reached": 30,
+      "tf_only_successes": [
+        "home:12"
+      ],
+      "reasons": {
+        "goal_reached": 31,
+        "timeout": 1
+      },
+      "timeout_rate": 0.0312,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 33.58,
+      "mean_path_confirmed_m": 8.157,
+      "mean_path_efficiency_confirmed": 0.812,
+      "mean_final_distance_world_m": 0.249,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 0,
+      "total_safety_interventions": 0,
+      "intervention_samples": 34,
+      "intervention_duration_s": 0.0,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 5
+    }
+  },
+  "pairwise": {
+    "base_vs_candidate": {
+      "common_confirmed": 30,
+      "common_keys": [
+        "clutter_open:0",
+        "clutter_open:1",
+        "clutter_open:2",
+        "clutter_open:3",
+        "clutter_open:4",
+        "home:0",
+        "home:1",
+        "home:11",
+        "home:13",
+        "home:14",
+        "home:15",
+        "home:16",
+        "home:17",
+        "home:18",
+        "home:19",
+        "home:2",
+        "home:20",
+        "home:21",
+        "home:3",
+        "home:4",
+        "home:5",
+        "home:6",
+        "home:7",
+        "home:8",
+        "home:9",
+        "rooms_narrow:0",
+        "rooms_narrow:1",
+        "rooms_narrow:2",
+        "rooms_narrow:3",
+        "rooms_narrow:4"
+      ],
+      "only_first": [
+        "home:10"
+      ],
+      "only_second": [],
+      "first_means": {
+        "time_s": 33.82,
+        "odom_m": 8.174
+      },
+      "second_means": {
+        "time_s": 33.173,
+        "odom_m": 8.287
+      }
+    },
+    "base_vs_nav2": {
+      "common_confirmed": 30,
+      "common_keys": [
+        "clutter_open:0",
+        "clutter_open:1",
+        "clutter_open:2",
+        "clutter_open:3",
+        "clutter_open:4",
+        "home:0",
+        "home:1",
+        "home:10",
+        "home:11",
+        "home:13",
+        "home:14",
+        "home:15",
+        "home:16",
+        "home:17",
+        "home:18",
+        "home:19",
+        "home:2",
+        "home:20",
+        "home:21",
+        "home:3",
+        "home:4",
+        "home:5",
+        "home:6",
+        "home:7",
+        "home:8",
+        "home:9",
+        "rooms_narrow:0",
+        "rooms_narrow:1",
+        "rooms_narrow:2",
+        "rooms_narrow:4"
+      ],
+      "only_first": [
+        "rooms_narrow:3"
+      ],
+      "only_second": [],
+      "first_means": {
+        "time_s": 33.247,
+        "odom_m": 8.022
+      },
+      "second_means": {
+        "time_s": 33.58,
+        "odom_m": 8.157
+      }
+    },
+    "candidate_vs_nav2": {
+      "common_confirmed": 29,
+      "common_keys": [
+        "clutter_open:0",
+        "clutter_open:1",
+        "clutter_open:2",
+        "clutter_open:3",
+        "clutter_open:4",
+        "home:0",
+        "home:1",
+        "home:11",
+        "home:13",
+        "home:14",
+        "home:15",
+        "home:16",
+        "home:17",
+        "home:18",
+        "home:19",
+        "home:2",
+        "home:20",
+        "home:21",
+        "home:3",
+        "home:4",
+        "home:5",
+        "home:6",
+        "home:7",
+        "home:8",
+        "home:9",
+        "rooms_narrow:0",
+        "rooms_narrow:1",
+        "rooms_narrow:2",
+        "rooms_narrow:4"
+      ],
+      "only_first": [
+        "rooms_narrow:3"
+      ],
+      "only_second": [
+        "home:10"
+      ],
+      "first_means": {
+        "time_s": 32.99,
+        "odom_m": 8.24
+      },
+      "second_means": {
+        "time_s": 34.028,
+        "odom_m": 8.273
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "runs": {
+    "base": {
+      "episodes": 44,
+      "confirmed": 42,
+      "success_rate_confirmed": 0.9545,
+      "timeout_count": 0,
+      "timeout_rate": 0.0,
+      "reasons": {
+        "goal_reached": 44
+      },
+      "tf_only_successes": [
+        {
+          "key": "full:home:12",
+          "start": [
+            4.2,
+            1.6,
+            0.0
+          ],
+          "goal": [
+            2.0,
+            3.0
+          ],
+          "final_distance_world_m": 0.305,
+          "final_distance_m": 0.215
+        },
+        {
+          "key": "unseen:clutter_open_01",
+          "start": [
+            -3.77,
+            3.46,
+            0.0
+          ],
+          "goal": [
+            -1.61,
+            -1.81
+          ],
+          "final_distance_world_m": 0.306,
+          "final_distance_m": 0.219
+        }
+      ],
+      "mean_time_confirmed_s": 31.312,
+      "mean_path_confirmed_m": 7.583,
+      "mean_path_efficiency_confirmed": 0.831,
+      "episodes_with_safety_intervention": 8,
+      "total_safety_interventions": 84,
+      "intervention_samples": 180,
+      "intervention_duration_s": 19.8,
+      "contact_measured": false
+    },
+    "candidate": {
+      "episodes": 44,
+      "confirmed": 42,
+      "success_rate_confirmed": 0.9545,
+      "timeout_count": 1,
+      "timeout_rate": 0.0227,
+      "reasons": {
+        "goal_reached": 43,
+        "timeout": 1
+      },
+      "tf_only_successes": [
+        {
+          "key": "full:home:12",
+          "start": [
+            4.2,
+            1.6,
+            0.0
+          ],
+          "goal": [
+            2.0,
+            3.0
+          ],
+          "final_distance_world_m": 0.327,
+          "final_distance_m": 0.198
+        }
+      ],
+      "mean_time_confirmed_s": 30.914,
+      "mean_path_confirmed_m": 7.7,
+      "mean_path_efficiency_confirmed": 0.823,
+      "episodes_with_safety_intervention": 3,
+      "total_safety_interventions": 3,
+      "intervention_samples": 2471,
+      "intervention_duration_s": 0.0,
+      "contact_measured": false
+    },
+    "nav2": {
+      "episodes": 44,
+      "confirmed": 42,
+      "success_rate_confirmed": 0.9545,
+      "timeout_count": 1,
+      "timeout_rate": 0.0227,
+      "reasons": {
+        "goal_reached": 43,
+        "timeout": 1
+      },
+      "tf_only_successes": [
+        {
+          "key": "full:home:12",
+          "start": [
+            4.2,
+            1.6,
+            0.0
+          ],
+          "goal": [
+            2.0,
+            3.0
+          ],
+          "final_distance_world_m": 0.388,
+          "final_distance_m": 0.225
+        }
+      ],
+      "mean_time_confirmed_s": 31.519,
+      "mean_path_confirmed_m": 7.631,
+      "mean_path_efficiency_confirmed": 0.825,
+      "episodes_with_safety_intervention": 0,
+      "total_safety_interventions": 0,
+      "intervention_samples": 34,
+      "intervention_duration_s": 0.0,
+      "contact_measured": false
+    }
+  },
+  "pairwise": {
+    "base_vs_candidate": {
+      "common_confirmed": 41,
+      "common_keys": [
+        "full:clutter_open:0",
+        "full:clutter_open:1",
+        "full:clutter_open:2",
+        "full:clutter_open:3",
+        "full:clutter_open:4",
+        "full:home:0",
+        "full:home:1",
+        "full:home:11",
+        "full:home:13",
+        "full:home:14",
+        "full:home:15",
+        "full:home:16",
+        "full:home:17",
+        "full:home:18",
+        "full:home:19",
+        "full:home:2",
+        "full:home:20",
+        "full:home:21",
+        "full:home:3",
+        "full:home:4",
+        "full:home:5",
+        "full:home:6",
+        "full:home:7",
+        "full:home:8",
+        "full:home:9",
+        "full:rooms_narrow:0",
+        "full:rooms_narrow:1",
+        "full:rooms_narrow:2",
+        "full:rooms_narrow:3",
+        "full:rooms_narrow:4",
+        "unseen:clutter_open_00",
+        "unseen:clutter_open_02",
+        "unseen:clutter_open_03",
+        "unseen:home_00",
+        "unseen:home_01",
+        "unseen:home_02",
+        "unseen:home_03",
+        "unseen:rooms_narrow_00",
+        "unseen:rooms_narrow_01",
+        "unseen:rooms_narrow_02",
+        "unseen:rooms_narrow_03"
+      ],
+      "only_first": [
+        "full:home:10"
+      ],
+      "only_second": [
+        "unseen:clutter_open_01"
+      ],
+      "first_means": {
+        "time_s": 31.583,
+        "odom_m": 7.65
+      },
+      "second_means": {
+        "time_s": 31.098,
+        "odom_m": 7.747
+      }
+    },
+    "base_vs_nav2": {
+      "common_confirmed": 41,
+      "common_keys": [
+        "full:clutter_open:0",
+        "full:clutter_open:1",
+        "full:clutter_open:2",
+        "full:clutter_open:3",
+        "full:clutter_open:4",
+        "full:home:0",
+        "full:home:1",
+        "full:home:10",
+        "full:home:11",
+        "full:home:13",
+        "full:home:14",
+        "full:home:15",
+        "full:home:16",
+        "full:home:17",
+        "full:home:18",
+        "full:home:19",
+        "full:home:2",
+        "full:home:20",
+        "full:home:21",
+        "full:home:3",
+        "full:home:4",
+        "full:home:5",
+        "full:home:6",
+        "full:home:7",
+        "full:home:8",
+        "full:home:9",
+        "full:rooms_narrow:0",
+        "full:rooms_narrow:1",
+        "full:rooms_narrow:2",
+        "full:rooms_narrow:4",
+        "unseen:clutter_open_00",
+        "unseen:clutter_open_02",
+        "unseen:clutter_open_03",
+        "unseen:home_00",
+        "unseen:home_01",
+        "unseen:home_02",
+        "unseen:home_03",
+        "unseen:rooms_narrow_00",
+        "unseen:rooms_narrow_01",
+        "unseen:rooms_narrow_02",
+        "unseen:rooms_narrow_03"
+      ],
+      "only_first": [
+        "full:rooms_narrow:3"
+      ],
+      "only_second": [
+        "unseen:clutter_open_01"
+      ],
+      "first_means": {
+        "time_s": 31.163,
+        "odom_m": 7.539
+      },
+      "second_means": {
+        "time_s": 31.688,
+        "odom_m": 7.672
+      }
+    },
+    "candidate_vs_nav2": {
+      "common_confirmed": 41,
+      "common_keys": [
+        "full:clutter_open:0",
+        "full:clutter_open:1",
+        "full:clutter_open:2",
+        "full:clutter_open:3",
+        "full:clutter_open:4",
+        "full:home:0",
+        "full:home:1",
+        "full:home:11",
+        "full:home:13",
+        "full:home:14",
+        "full:home:15",
+        "full:home:16",
+        "full:home:17",
+        "full:home:18",
+        "full:home:19",
+        "full:home:2",
+        "full:home:20",
+        "full:home:21",
+        "full:home:3",
+        "full:home:4",
+        "full:home:5",
+        "full:home:6",
+        "full:home:7",
+        "full:home:8",
+        "full:home:9",
+        "full:rooms_narrow:0",
+        "full:rooms_narrow:1",
+        "full:rooms_narrow:2",
+        "full:rooms_narrow:4",
+        "unseen:clutter_open_00",
+        "unseen:clutter_open_01",
+        "unseen:clutter_open_02",
+        "unseen:clutter_open_03",
+        "unseen:home_00",
+        "unseen:home_01",
+        "unseen:home_02",
+        "unseen:home_03",
+        "unseen:rooms_narrow_00",
+        "unseen:rooms_narrow_01",
+        "unseen:rooms_narrow_02",
+        "unseen:rooms_narrow_03"
+      ],
+      "only_first": [
+        "full:rooms_narrow:3"
+      ],
+      "only_second": [
+        "full:home:10"
+      ],
+      "first_means": {
+        "time_s": 30.729,
+        "odom_m": 7.652
+      },
+      "second_means": {
+        "time_s": 31.785,
+        "odom_m": 7.7
+      }
+    }
+  }
+}

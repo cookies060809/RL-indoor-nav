@@ -1,0 +1,149 @@
+{
+  "directory": "/home/qiqi/ros2/ROS2proj_review/experiments/review_20261217_171330",
+  "paired_csv": "/home/qiqi/ros2/ROS2proj_review/experiments/review_20261217_171330/paired.csv",
+  "runs": {
+    "base": {
+      "episodes": 4,
+      "confirmed": 4,
+      "success_rate_confirmed": 1.0,
+      "tf_reached": 4,
+      "world_reached": 4,
+      "tf_only_successes": [],
+      "reasons": {
+        "goal_reached": 4
+      },
+      "timeout_rate": 0.0,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 27.05,
+      "mean_path_confirmed_m": 6.18,
+      "mean_path_efficiency_confirmed": 0.853,
+      "mean_final_distance_world_m": 0.162,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 3,
+      "total_safety_interventions": 22,
+      "intervention_samples": 39,
+      "intervention_duration_s": 4.0,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 2
+    },
+    "candidate": {
+      "episodes": 4,
+      "confirmed": 4,
+      "success_rate_confirmed": 1.0,
+      "tf_reached": 4,
+      "world_reached": 4,
+      "tf_only_successes": [],
+      "reasons": {
+        "goal_reached": 4
+      },
+      "timeout_rate": 0.0,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 25.225,
+      "mean_path_confirmed_m": 6.24,
+      "mean_path_efficiency_confirmed": 0.845,
+      "mean_final_distance_world_m": 0.177,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 0,
+      "total_safety_interventions": 0,
+      "intervention_samples": 0,
+      "intervention_duration_s": 0.0,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 0
+    },
+    "nav2": {
+      "episodes": 4,
+      "confirmed": 4,
+      "success_rate_confirmed": 1.0,
+      "tf_reached": 4,
+      "world_reached": 4,
+      "tf_only_successes": [],
+      "reasons": {
+        "goal_reached": 4
+      },
+      "timeout_rate": 0.0,
+      "launch_failures": 0,
+      "retried_episodes": 0,
+      "mean_time_confirmed_s": 25.875,
+      "mean_path_confirmed_m": 6.123,
+      "mean_path_efficiency_confirmed": 0.865,
+      "mean_final_distance_world_m": 0.221,
+      "spawn_world_offset_max_m": 0,
+      "spawn_map_offset_max_m": 0,
+      "episodes_with_safety_intervention": 0,
+      "total_safety_interventions": 0,
+      "intervention_samples": 1,
+      "intervention_duration_s": 0.0,
+      "episodes_with_contact": 0,
+      "contact_samples": 0,
+      "contact_measured": false,
+      "episodes_stopped_gt_1s": 0
+    }
+  },
+  "pairwise": {
+    "base_vs_candidate": {
+      "common_confirmed": 4,
+      "common_keys": [
+        "home:0",
+        "home:16",
+        "home:18",
+        "home:19"
+      ],
+      "only_first": [],
+      "only_second": [],
+      "first_means": {
+        "time_s": 27.05,
+        "odom_m": 6.18
+      },
+      "second_means": {
+        "time_s": 25.225,
+        "odom_m": 6.24
+      }
+    },
+    "base_vs_nav2": {
+      "common_confirmed": 4,
+      "common_keys": [
+        "home:0",
+        "home:16",
+        "home:18",
+        "home:19"
+      ],
+      "only_first": [],
+      "only_second": [],
+      "first_means": {
+        "time_s": 27.05,
+        "odom_m": 6.18
+      },
+      "second_means": {
+        "time_s": 25.875,
+        "odom_m": 6.123
+      }
+    },
+    "candidate_vs_nav2": {
+      "common_confirmed": 4,
+      "common_keys": [
+        "home:0",
+        "home:16",
+        "home:18",
+        "home:19"
+      ],
+      "only_first": [],
+      "only_second": [],
+      "first_means": {
+        "time_s": 25.225,
+        "odom_m": 6.24
+      },
+      "second_means": {
+        "time_s": 25.875,
+        "odom_m": 6.123
+      }
+    }
+  }
+}
