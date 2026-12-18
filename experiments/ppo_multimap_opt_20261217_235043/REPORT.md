@@ -2,6 +2,7 @@
 
 - 仓库工作树：`/home/qiqi/ros2/ROS2proj_review`
 - 分支：`vm/ppo-multimap-opt-20261217`
+- 最终代码提交：`a93eae0`（新分支 `vm/ppo-multimap-opt-20261217`）
 - 基线提交：`4251dfcbaeeb1aab2966c7c9e7df64366fa68e52`（包含 `review/ppo-final-874` 的 `369860b` 与上一轮 Gazebo 复测）
 - 基线要求提交：`369860b58b2f27995bbbeb189a9379e8a38d13d6`
 - 未修改 `main` / `develop`；未修改地图、机器人足迹、到达半径、安全层参数或碰撞判据；未降低 Nav2 速度或规划能力；未删除任何失败回合。
