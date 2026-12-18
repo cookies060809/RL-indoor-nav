@@ -7,7 +7,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
 CURRENT_SPEC = 'bev_nav_v2'
-STAGES = ('empty', 'single', 'turn', 'clutter')
+STAGES = ('empty', 'single', 'turn', 'clutter', 'doors')
 
 
 def load_config(path=None, strict=True):
@@ -83,6 +83,37 @@ def validate_config(cfg, require_current=True):
     layout_file = environment.get('layout_file')
     _require(layout_file is None or (isinstance(layout_file, str) and layout_file.strip()),
              'environment.layout_file must be a non-empty path string when present')
+    layout_files = environment.get('layout_files')
+    if layout_files is not None:
+        _require(isinstance(layout_files, list) and layout_files
+                 and all((isinstance(item, str) and item.strip())
+                         or (isinstance(item, dict) and isinstance(item.get('path'), str)
+                             and item['path'].strip())
+                         for item in layout_files),
+                 'environment.layout_files must be a non-empty list of paths')
+    procedural_fraction = environment.get('procedural_fraction', 0.0)
+    _require(isinstance(procedural_fraction, (int, float)) and math.isfinite(procedural_fraction)
+             and 0.0 <= procedural_fraction <= 1.0,
+             'environment.procedural_fraction must be in [0, 1]')
+    for name in ('door_width_range', 'corridor_width_range'):
+        bounds = environment.get(name)
+        if bounds is not None:
+            _require(isinstance(bounds, list) and len(bounds) == 2
+                     and all(isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in bounds)
+                     and bounds[0] <= bounds[1],
+                     f'environment.{name} must be a positive [low, high] pair')
+    perturbations = environment.get('perturbations')
+    if perturbations is not None:
+        _require(isinstance(perturbations, dict), 'environment.perturbations must be a mapping')
+        for key in ('scan_noise_std', 'localization_offset_std', 'initial_yaw_noise_std'):
+            if key in perturbations:
+                _require(isinstance(perturbations[key], (int, float))
+                         and math.isfinite(perturbations[key]) and perturbations[key] >= 0,
+                         f'environment.perturbations.{key} must be non-negative')
+        for key in ('scan_delay_steps', 'control_delay_steps', 'local_goal_delay_steps'):
+            if key in perturbations:
+                _require(isinstance(perturbations[key], int) and perturbations[key] >= 0,
+                         f'environment.perturbations.{key} must be a non-negative integer')
     _positive(cfg, 'environment', 'planner_resolution')
     _nonnegative(cfg, 'environment', 'planner_margin')
     _positive(cfg, 'environment', 'lookahead')
@@ -112,6 +143,12 @@ def validate_config(cfg, require_current=True):
     _positive(cfg, 'reward', 'clearance_threshold')
     _require(reward['success'] > 0, 'reward.success must be positive')
     _require(reward['collision'] < 0, 'reward.collision must be negative')
+    for key in ('intervention', 'linear_smoothness', 'path_deviation'):
+        if key in reward:
+            _require(isinstance(reward[key], (int, float)) and math.isfinite(reward[key]),
+                     f'reward.{key} must be finite')
+    _require(reward.get('intervention', 0.0) <= 0.0, 'reward.intervention must be non-positive')
+    _require(reward.get('path_deviation', 0.0) <= 0.0, 'reward.path_deviation must be non-positive')
 
     ppo = cfg['ppo']
     _positive(cfg, 'ppo', 'learning_rate')
@@ -142,7 +179,8 @@ def validate_config(cfg, require_current=True):
     _require(isinstance(training['checkpoint_every'], int) and training['checkpoint_every'] > 0,
              'training.checkpoint_every must be positive')
     stages = training['validation_stages']
-    _require(isinstance(stages, list) and stages and all(stage in STAGES for stage in stages),
+    _require(isinstance(stages, list) and stages
+             and all(stage in STAGES or stage == 'mixed' for stage in stages),
              'training.validation_stages must be a non-empty subset of known stages')
     _require(training['n_envs'] * ppo['n_steps'] % ppo['batch_size'] == 0,
              'batch_size must divide n_steps*n_envs')

@@ -109,6 +109,11 @@ def evaluate(model, cfg, episodes=8, split='validation', output=None, safety=Non
         stage_rows = [row for row in rows if row['stage'] == stage]
         if stage_rows:
             per_scenario[stage] = _scenario_summary(stage_rows)
+    for stage in dict.fromkeys(row['stage'] for row in rows):
+        if stage not in per_scenario:
+            stage_rows = [row for row in rows if row['stage'] == stage]
+            if stage_rows:
+                per_scenario[stage] = _scenario_summary(stage_rows)
     intervention_reasons = Counter()
     for row in rows:
         for reason, count in row.get('intervention_reasons', {}).items():
@@ -133,6 +138,10 @@ def evaluate(model, cfg, episodes=8, split='validation', output=None, safety=Non
         'per_scenario': per_scenario,
         'effective_safety': bool(actual_cfg['safety']['enabled']),
         'spec_version': actual_cfg['spec_version'],
+        'perturbations': actual_cfg['environment'].get('perturbations') or {},
+        'layout_files': actual_cfg['environment'].get('layout_files'),
+        'procedural_fraction': actual_cfg['environment'].get('procedural_fraction', 0.0),
+        'excluded_endpoints_file': actual_cfg['environment'].get('excluded_endpoints_file'),
         'config_hash': digest(actual_cfg),
         'seed_base': base_seed,
         'seed_offsets': 'stage_index*1000+episode' if len(requested_stages) > 1 else 'episode',

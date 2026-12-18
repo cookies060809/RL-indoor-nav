@@ -1,0 +1,100 @@
+{
+  "split": "validation",
+  "stages": [
+    "mixed"
+  ],
+  "episodes": 12,
+  "successes": 9,
+  "success_rate": 0.75,
+  "collision_rate": 0.0,
+  "mean_success_time": 21.522222222222222,
+  "mean_intervention_duration": 4.841666666666668,
+  "mean_requested_speed": 0.1206000062568331,
+  "mean_executed_speed": 0.11578952719197956,
+  "mean_reward": 7.637655653153207,
+  "failure_reasons": {
+    "stuck": 3
+  },
+  "intervention_reasons": {
+    "braking_sweep": 36,
+    "footprint_overlap": 545
+  },
+  "per_scenario": {
+    "doors": {
+      "episodes": 8,
+      "successes": 7,
+      "success_rate": 0.875,
+      "collision_rate": 0.0,
+      "mean_success_time": 20.742857142857144,
+      "mean_intervention_duration": 4.7125,
+      "mean_requested_speed": 0.13582056943797255,
+      "mean_executed_speed": 0.13264779652006414,
+      "failure_reasons": {
+        "stuck": 1
+      },
+      "intervention_reasons": {
+        "braking_sweep": 9,
+        "footprint_overlap": 368
+      }
+    },
+    "clutter_open": {
+      "episodes": 2,
+      "successes": 1,
+      "success_rate": 0.5,
+      "collision_rate": 0.0,
+      "mean_success_time": 28.1,
+      "mean_intervention_duration": 5.300000000000001,
+      "mean_requested_speed": 0.09948431283101083,
+      "mean_executed_speed": 0.08895829419020633,
+      "failure_reasons": {
+        "stuck": 1
+      },
+      "intervention_reasons": {
+        "braking_sweep": 13,
+        "footprint_overlap": 93
+      }
+    },
+    "rooms_narrow": {
+      "episodes": 2,
+      "successes": 1,
+      "success_rate": 0.5,
+      "collision_rate": 0.0,
+      "mean_success_time": 20.400000000000002,
+      "mean_intervention_duration": 4.9,
+      "mean_requested_speed": 0.08083344695809766,
+      "mean_executed_speed": 0.07518768288141432,
+      "failure_reasons": {
+        "stuck": 1
+      },
+      "intervention_reasons": {
+        "braking_sweep": 14,
+        "footprint_overlap": 84
+      }
+    }
+  },
+  "effective_safety": true,
+  "spec_version": "bev_nav_v2",
+  "perturbations": {
+    "scan_noise_std": 0.02,
+    "scan_delay_steps": 1,
+    "control_delay_steps": 1,
+    "localization_offset_std": 0.04,
+    "local_goal_delay_steps": 1,
+    "initial_yaw_noise_std": 0.15
+  },
+  "layout_files": [
+    "training/layouts/home.json",
+    "training/layouts/rooms_narrow.json",
+    "training/layouts/clutter_open.json"
+  ],
+  "procedural_fraction": 0.25,
+  "excluded_endpoints_file": "training/task_splits/excluded_test_endpoints.json",
+  "config_hash": "5f65981ac8407d1d4b300119de5aa4ad51c787c82128c670cd725d776d05f4e5",
+  "seed_base": 100000,
+  "seed_offsets": "episode",
+  "timesteps": 250000,
+  "wall_seconds": 109.89037669776008,
+  "weights_file": "best_model.zip",
+  "weights_sha256": "293713619e6ec3ab16dfcf9e57ce0b35a46f1482c411a4022e575454aefdcc67",
+  "num_timesteps": 250000
+}

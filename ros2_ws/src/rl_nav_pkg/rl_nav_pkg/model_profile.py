@@ -45,5 +45,6 @@ def runtime_parameters(cfg, navigation=False):
     local = {'use_sim_time': True, 'lookahead': e['lookahead'], 'publish_period': r['dt'],
              'subgoal_mode': e.get('subgoal_mode', 'fixed'), 'robot_radius': r['radius'],
              'visibility_margin': e.get('visibility_margin', cfg['safety']['margin']),
-             'goal_radius': e['goal_radius'], 'goal_hold_seconds': e['goal_hold_seconds'], 'path_timeout': 5.0}
+             'goal_radius': e['goal_radius'], 'goal_hold_seconds': e['goal_hold_seconds'], 'path_timeout': 5.0,
+             'lookahead_mode': e.get('lookahead_mode', 'fixed')}
     return bev, safety, local

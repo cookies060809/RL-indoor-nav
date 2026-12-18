@@ -1,0 +1,400 @@
+{
+  "manifest_sha256": {
+    "unseen_pairs": "9c47a1f184ad6a77ff03c4acaff52e2c7e4fb5e3c1f0c5214d47f771de284005",
+    "known_pairs": "b22b31e5522be2816696a32024b5235d277d9ad280084b142fedc22111abbbe4"
+  },
+  "model": {
+    "selected": "multimap_opt_s43_150k",
+    "source_weights": "training/runs/multimap_opt_s43/best_model.zip",
+    "seed": 43,
+    "timesteps": 150000,
+    "lookahead_default": 0.8
+  },
+  "baseline_prior_review": {
+    "known": {
+      "base_1.2": {
+        "episodes": 32,
+        "confirmed": 31,
+        "tf_only": 1,
+        "timeout": 0,
+        "infra": 0,
+        "mean_time_confirmed_s": 33.381,
+        "mean_path_odom_confirmed_m": 8.066,
+        "mean_path_efficiency": 0.819,
+        "episodes_with_intervention": 6,
+        "total_interventions": 75,
+        "safety_duration_s": 19.4,
+        "reasons": {
+          "goal_reached": 32
+        },
+        "failed_ids": [
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0"
+        ],
+        "tf_only_ids": [
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0"
+        ],
+        "infra_ids": []
+      },
+      "candidate_0.8": {
+        "episodes": 32,
+        "confirmed": 30,
+        "tf_only": 1,
+        "timeout": 1,
+        "infra": 1,
+        "mean_time_confirmed_s": 33.173,
+        "mean_path_odom_confirmed_m": 8.287,
+        "mean_path_efficiency": 0.805,
+        "episodes_with_intervention": 2,
+        "total_interventions": 2,
+        "safety_duration_s": 0.0,
+        "reasons": {
+          "goal_reached": 31,
+          "timeout": 1
+        },
+        "failed_ids": [
+          "home:ep_10_s+4.2_+1.6_g+0.0_+0.0",
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0"
+        ],
+        "tf_only_ids": [
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0"
+        ],
+        "infra_ids": [
+          "home:ep_10_s+4.2_+1.6_g+0.0_+0.0"
+        ]
+      },
+      "nav2": {
+        "episodes": 32,
+        "confirmed": 30,
+        "tf_only": 1,
+        "timeout": 1,
+        "infra": 0,
+        "mean_time_confirmed_s": 33.58,
+        "mean_path_odom_confirmed_m": 8.157,
+        "mean_path_efficiency": 0.812,
+        "episodes_with_intervention": 0,
+        "total_interventions": 0,
+        "safety_duration_s": 0.0,
+        "reasons": {
+          "goal_reached": 31,
+          "timeout": 1
+        },
+        "failed_ids": [
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0",
+          "rooms_narrow:ep_03_s-2.0_+1.1_g+4.0_-1.5"
+        ],
+        "tf_only_ids": [
+          "home:ep_12_s+4.2_+1.6_g+2.0_+3.0"
+        ],
+        "infra_ids": []
+      }
+    },
+    "unseen": {
+      "base_1.2": {
+        "episodes": 12,
+        "confirmed": 11,
+        "tf_only": 1,
+        "timeout": 0,
+        "infra": 0,
+        "mean_time_confirmed_s": 25.482,
+        "mean_path_odom_confirmed_m": 6.22,
+        "mean_path_efficiency": 0.864,
+        "episodes_with_intervention": 2,
+        "total_interventions": 9,
+        "safety_duration_s": 0.4,
+        "reasons": {
+          "goal_reached": 12
+        },
+        "failed_ids": [
+          "clutter_open:ep_01_s-3.8_+3.5_g-1.6_-1.8"
+        ],
+        "tf_only_ids": [
+          "clutter_open:ep_01_s-3.8_+3.5_g-1.6_-1.8"
+        ],
+        "infra_ids": []
+      },
+      "candidate_0.8": {
+        "episodes": 12,
+        "confirmed": 12,
+        "tf_only": 0,
+        "timeout": 0,
+        "infra": 0,
+        "mean_time_confirmed_s": 25.267,
+        "mean_path_odom_confirmed_m": 6.233,
+        "mean_path_efficiency": 0.867,
+        "episodes_with_intervention": 1,
+        "total_interventions": 1,
+        "safety_duration_s": 0.0,
+        "reasons": {
+          "goal_reached": 12
+        },
+        "failed_ids": [],
+        "tf_only_ids": [],
+        "infra_ids": []
+      },
+      "nav2": {
+        "episodes": 12,
+        "confirmed": 12,
+        "tf_only": 0,
+        "timeout": 0,
+        "infra": 0,
+        "mean_time_confirmed_s": 26.367,
+        "mean_path_odom_confirmed_m": 6.314,
+        "mean_path_efficiency": 0.858,
+        "episodes_with_intervention": 0,
+        "total_interventions": 0,
+        "safety_duration_s": 0.0,
+        "reasons": {
+          "goal_reached": 12
+        },
+        "failed_ids": [],
+        "tf_only_ids": [],
+        "infra_ids": []
+      }
+    }
+  },
+  "new_model": {
+    "unseen_fixed_1.2": {
+      "episodes": 12,
+      "confirmed": 2,
+      "success_rate_confirmed": 0.1667,
+      "tf_only": 7,
+      "timeout": 3,
+      "mean_time_confirmed_s": 64.85,
+      "mean_path_odom_confirmed_m": 7.285,
+      "mean_path_efficiency": 0.807,
+      "episodes_with_safety_intervention": 3,
+      "total_safety_interventions": 210,
+      "safety_duration_s": 365.0,
+      "reasons": {
+        "goal_reached": 9,
+        "timeout": 3
+      }
+    },
+    "unseen_fixed_1.0": {
+      "episodes": 12,
+      "confirmed": 3,
+      "success_rate_confirmed": 0.25,
+      "tf_only": 6,
+      "timeout": 3,
+      "mean_time_confirmed_s": 62.1,
+      "mean_path_odom_confirmed_m": 6.893,
+      "mean_path_efficiency": 0.797,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 130,
+      "safety_duration_s": 259.6,
+      "reasons": {
+        "goal_reached": 9,
+        "timeout": 3
+      }
+    },
+    "unseen_fixed_0.8": {
+      "episodes": 12,
+      "confirmed": 5,
+      "success_rate_confirmed": 0.4167,
+      "tf_only": 5,
+      "timeout": 2,
+      "mean_time_confirmed_s": 55.32,
+      "mean_path_odom_confirmed_m": 6.032,
+      "mean_path_efficiency": 0.855,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 140,
+      "safety_duration_s": 258.1,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "unseen_fixed_0.6": {
+      "episodes": 12,
+      "confirmed": 3,
+      "success_rate_confirmed": 0.25,
+      "tf_only": 7,
+      "timeout": 2,
+      "mean_time_confirmed_s": 63.167,
+      "mean_path_odom_confirmed_m": 7.01,
+      "mean_path_efficiency": 0.783,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 149,
+      "safety_duration_s": 259.8,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "unseen_curvature_0.8": {
+      "episodes": 12,
+      "confirmed": 4,
+      "success_rate_confirmed": 0.3333,
+      "tf_only": 6,
+      "timeout": 2,
+      "mean_time_confirmed_s": 57.775,
+      "mean_path_odom_confirmed_m": 6.447,
+      "mean_path_efficiency": 0.843,
+      "episodes_with_safety_intervention": 3,
+      "total_safety_interventions": 131,
+      "safety_duration_s": 261.1,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "unseen_clearance_0.8": {
+      "episodes": 12,
+      "confirmed": 5,
+      "success_rate_confirmed": 0.4167,
+      "tf_only": 5,
+      "timeout": 2,
+      "mean_time_confirmed_s": 54.94,
+      "mean_path_odom_confirmed_m": 6.024,
+      "mean_path_efficiency": 0.856,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 136,
+      "safety_duration_s": 262.1,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "unseen_doorway_0.8": {
+      "episodes": 12,
+      "confirmed": 4,
+      "success_rate_confirmed": 0.3333,
+      "tf_only": 6,
+      "timeout": 2,
+      "mean_time_confirmed_s": 56.925,
+      "mean_path_odom_confirmed_m": 6.357,
+      "mean_path_efficiency": 0.854,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 151,
+      "safety_duration_s": 263.0,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "known_fixed_0.8": {
+      "episodes": 32,
+      "confirmed": 26,
+      "success_rate_confirmed": 0.8125,
+      "tf_only": 6,
+      "timeout": 0,
+      "mean_time_confirmed_s": 79.973,
+      "mean_path_odom_confirmed_m": 8.756,
+      "mean_path_efficiency": 0.773,
+      "episodes_with_safety_intervention": 1,
+      "total_safety_interventions": 1,
+      "safety_duration_s": 0.0,
+      "reasons": {
+        "goal_reached": 32
+      }
+    }
+  },
+  "fair_local": {
+    "ppo": {
+      "episodes": 12,
+      "confirmed": 5,
+      "success_rate_confirmed": 0.4167,
+      "tf_only": 5,
+      "timeout": 2,
+      "mean_time_confirmed_s": 63.4,
+      "mean_path_odom_confirmed_m": 7.046,
+      "mean_path_efficiency": 0.822,
+      "episodes_with_safety_intervention": 2,
+      "total_safety_interventions": 90,
+      "safety_duration_s": 265.9,
+      "reasons": {
+        "goal_reached": 10,
+        "timeout": 2
+      }
+    },
+    "nav2": {
+      "episodes": 12,
+      "confirmed": 12,
+      "success_rate_confirmed": 1.0,
+      "tf_only": 0,
+      "timeout": 0,
+      "mean_time_confirmed_s": 26.275,
+      "mean_path_odom_confirmed_m": 6.308,
+      "mean_path_efficiency": 0.858,
+      "episodes_with_safety_intervention": 0,
+      "total_safety_interventions": 0,
+      "safety_duration_s": 0.0,
+      "reasons": {
+        "goal_reached": 12
+      }
+    },
+    "paired": {
+      "common": [
+        "home_00",
+        "home_02",
+        "home_03",
+        "rooms_narrow_00",
+        "rooms_narrow_01"
+      ],
+      "ppo_only": [],
+      "nav2_only": [
+        "clutter_open_00",
+        "clutter_open_01",
+        "clutter_open_02",
+        "clutter_open_03",
+        "home_01",
+        "rooms_narrow_02",
+        "rooms_narrow_03"
+      ],
+      "ppo_common_mean_time_s": 63.4,
+      "nav2_common_mean_time_s": 28.86,
+      "ppo_common_mean_path_m": 7.046,
+      "nav2_common_mean_path_m": 6.99
+    }
+  },
+  "dynamic_crossing": {
+    "route": "-3.0,-2.8;-3.0,0.2",
+    "speed_m_s": 0.14,
+    "confirmed": false,
+    "reason": "goal_reached",
+    "sim_seconds": 45.0,
+    "path_length_m": 4.61,
+    "safety_interventions": 3,
+    "safety_stop_sim_interval_s": [
+      13.7,
+      18.8
+    ],
+    "safety_stop_duration_s": 5.1,
+    "recovery_delay_s": 0.2,
+    "min_obstacle_distance_m": 0.389,
+    "contact_samples": 30,
+    "episodes_with_obstacle_data": 1,
+    "episodes_with_contact": 1,
+    "contact_note": "no physical contact sensor; contact_samples counts pose distance < robot_radius 0.226 + obstacle_radius 0.18 = 0.406 m"
+  },
+  "diagnostics_task19": {
+    "directory": "experiments/ppo_multimap_opt_20261217_235043/diagnostics_task19_new_0.8",
+    "map_vs_world_m": {
+      "max": 0.1353,
+      "mean": 0.0881
+    },
+    "tf_age_s": {
+      "min": -0.091,
+      "max": 0.009
+    },
+    "map_odom_offset_m": {
+      "x_range": [
+        -0.024,
+        0.059
+      ],
+      "y_range": [
+        0.0,
+        0.101
+      ]
+    },
+    "local_goal_clearance_m": {
+      "min": 0.48,
+      "samples_below_footprint": 0,
+      "samples": 110
+    },
+    "global_path_min_clearance_m": 0.36,
+    "path_snapshots_below_footprint": 0,
+    "first_intervention_index": null,
+    "intervention_reasons": []
+  }
+}

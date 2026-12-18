@@ -1,0 +1,657 @@
+[INFO] [launch]: All log files can be found below /home/qiqi/.ros/log/2026-12-18-01-23-29-778332-Ubuntu22-2886781
+[INFO] [launch]: Default logging verbosity is set to INFO
+[review] model=multimap_opt_s43_150k lookahead=0.8 m mode=curvature
+[INFO] [gzserver-1]: process started with pid [2886808]
+[INFO] [robot_state_publisher-2]: process started with pid [2886810]
+[INFO] [spawn_entity.py-3]: process started with pid [2886812]
+[INFO] [map_server-4]: process started with pid [2886814]
+[INFO] [amcl-5]: process started with pid [2886816]
+[INFO] [lifecycle_manager-6]: process started with pid [2886818]
+[INFO] [planner_server-7]: process started with pid [2886820]
+[INFO] [lifecycle_manager-8]: process started with pid [2886822]
+[INFO] [bev_node-9]: process started with pid [2886869]
+[INFO] [safety_node-10]: process started with pid [2886882]
+[INFO] [route_manager-11]: process started with pid [2886889]
+[INFO] [local_goal_node-12]: process started with pid [2886901]
+[INFO] [bash-13]: process started with pid [2886912]
+[robot_state_publisher-2] [INFO] [1797528210.500696420] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1797528210.500747398] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1797528210.500750753] [robot_state_publisher]: got segment base_top_link
+[robot_state_publisher-2] [INFO] [1797528210.500752816] [robot_state_publisher]: got segment body_back_link
+[robot_state_publisher-2] [INFO] [1797528210.500754808] [robot_state_publisher]: got segment body_link
+[robot_state_publisher-2] [INFO] [1797528210.500756605] [robot_state_publisher]: got segment front_link
+[robot_state_publisher-2] [INFO] [1797528210.500758339] [robot_state_publisher]: got segment head_link
+[robot_state_publisher-2] [INFO] [1797528210.500760069] [robot_state_publisher]: got segment kinect2_camera_frame
+[robot_state_publisher-2] [INFO] [1797528210.500761937] [robot_state_publisher]: got segment kinect2_dock
+[robot_state_publisher-2] [INFO] [1797528210.500763770] [robot_state_publisher]: got segment kinect2_front_frame
+[robot_state_publisher-2] [INFO] [1797528210.500765611] [robot_state_publisher]: got segment kinect2_head_frame
+[robot_state_publisher-2] [INFO] [1797528210.500767367] [robot_state_publisher]: got segment kinect2_ir_optical_frame
+[robot_state_publisher-2] [INFO] [1797528210.500769233] [robot_state_publisher]: got segment kinect2_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1797528210.500771092] [robot_state_publisher]: got segment laser_link
+[amcl-5] [INFO] [1797528210.490690364] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1797528210.491046199] [amcl]: Creating
+[planner_server-7] [INFO] [1797528210.491282100] [planner_server]: 
+[planner_server-7] 	planner_server lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797528210.492155046] [planner_server]: Creating
+[lifecycle_manager-8] [INFO] [1797528210.504432008] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-8] [INFO] [1797528210.508440309] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-4] [INFO] [1797528210.511479709] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1797528210.511564372] [map_server]: Creating
+[planner_server-7] [INFO] [1797528210.512860153] [global_costmap.global_costmap]: 
+[planner_server-7] 	global_costmap lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1797528210.512867702] [lifecycle_manager_localization]: Creating
+[planner_server-7] [INFO] [1797528210.513168860] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1797528210.517274679] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-6] [INFO] [1797528210.522030410] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1797528210.522063514] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1797528210.524246643] [map_server]: Configuring
+[map_server-4] [INFO] [1797528210.524302409] [map_io]: Loading yaml file: /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.yaml
+[map_server-4] [INFO] [1797528210.524444269] [map_io]: resolution: 0.03
+[map_server-4] [INFO] [1797528210.524447579] [map_io]: origin[0]: -5.47
+[map_server-4] [INFO] [1797528210.524449246] [map_io]: origin[1]: -4.47
+[map_server-4] [INFO] [1797528210.524450908] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1797528210.524452813] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1797528210.524454467] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1797528210.524456391] [map_io]: mode: trinary
+[map_server-4] [INFO] [1797528210.524458495] [map_io]: negate: 0
+[map_server-4] [INFO] [1797528210.524618195] [map_io]: Loading image_file: /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.pgm
+[bev_node-9] [INFO] [1797528210.535698852] [bev_node]: bev_node ready: n=32 extent=4.80 beams=360 spec=bev_nav_v2
+[map_server-4] [INFO] [1797528210.536117918] [map_io]: Read map /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.pgm: 365 X 298 map @ 0.03 m/cell
+[safety_node-10] [INFO] [1797528210.542526217] [safety_node]: safety_node ready: candidate=/cmd_vel_rl v_max=0.26 w_max=1.00
+[lifecycle_manager-6] [INFO] [1797528210.573473170] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1797528210.573665716] [amcl]: Configuring
+[amcl-5] [INFO] [1797528210.573728153] [amcl]: initTransforms
+[lifecycle_manager-8] [INFO] [1797528210.575344974] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO] [1797528210.575705328] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-7] [INFO] [1797528210.577960912] [planner_server]: Configuring
+[planner_server-7] [INFO] [1797528210.577994198] [global_costmap.global_costmap]: Configuring
+[planner_server-7] [INFO] [1797528210.580785733] [global_costmap.global_costmap]: Using plugin "static_layer"
+[amcl-5] [INFO] [1797528210.592444365] [amcl]: initPubSub
+[planner_server-7] [INFO] [1797528210.593179783] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[amcl-5] [INFO] [1797528210.595259343] [amcl]: Subscribed to map topic.
+[lifecycle_manager-6] [INFO] [1797528210.597010059] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[planner_server-7] [INFO] [1797528210.597039064] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-7] [INFO] [1797528210.597056346] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797528210.597356561] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[map_server-4] [INFO] [1797528210.598425440] [map_server]: Activating
+[map_server-4] [INFO] [1797528210.598637078] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1797528210.599893748] [amcl]: Received a 365 X 298 map @ 0.030 m/pix
+[planner_server-7] [INFO] [1797528210.599951554] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797528210.599967308] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-7] [INFO] [1797528210.606979634] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-7] [INFO] [1797528210.632773836] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-7] [INFO] [1797528210.632824920] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797528210.632990201] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-7] [INFO] [1797528210.634214776] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 365 X 298 at 0.030000 m/pix
+[lifecycle_manager-8] [INFO] [1797528210.638080824] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-7] [INFO] [1797528210.638175414] [planner_server]: Activating
+[planner_server-7] [INFO] [1797528210.638195310] [global_costmap.global_costmap]: Activating
+[planner_server-7] [INFO] [1797528210.638200672] [global_costmap.global_costmap]: Checking transform
+[planner_server-7] [INFO] [1797528210.638211991] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[lifecycle_manager-6] [INFO] [1797528210.710813828] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1797528210.710868647] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1797528210.717464488] [amcl]: Activating
+[amcl-5] [INFO] [1797528210.717492797] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1797528210.717533766] [amcl]: Setting pose (0.000000): -1.380 -0.130 0.000
+[amcl-5] [INFO] [1797528210.717742570] [amcl]: Creating bond (amcl) to lifecycle manager.
+[spawn_entity.py-3] [INFO] [1797528210.789983315] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1797528210.790223032] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1797528210.791961738] [spawn_entity]: Waiting for entity xml on robot_description
+[lifecycle_manager-6] [INFO] [1797528210.835389229] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1797528210.835426159] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1797528210.835432661] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[spawn_entity.py-3] [INFO] [1797528210.950527449] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1797528210.951112829] [spawn_entity]: Waiting for service /spawn_entity
+[planner_server-7] [INFO] [1797528211.139695898] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1797528211.207483834] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1797528211.453269375] [wpb_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-3] [INFO] [1797528211.497129430] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [wpb_home]
+[gzserver-1] [INFO] [1797528211.610453999] [base_controller]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1797528211.611735510] [base_controller]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1797528211.613728261] [base_controller]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 2886812]
+[planner_server-7] [INFO] [1797528211.638766221] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-5] [INFO] [1797528211.727060738] [amcl]: createLaserObject
+[planner_server-7] [INFO] [1797528212.138698882] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.799000 but the earliest data is at time 1.399000, when looking up transform from frame [base_link] to frame [map]
+[bash-13] [INFO] [1797528212.249173291] [policy_node]: policy ready: spec=bev_nav_v2, goal_mode=local, navigation_gate=True
+[planner_server-7] [INFO] [1797528212.639232086] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.299000 but the earliest data is at time 1.399000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-7] [INFO] [1797528213.139332140] [global_costmap.global_costmap]: start
+[bev_node-9] [WARN] [1797528213.414230690] [bev_node]: no fresh local goal; withholding observation
+[planner_server-7] [INFO] [1797528214.190519459] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797528214.191307678] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-8] [INFO] [1797528214.294226499] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-8] [INFO] [1797528214.294272236] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO] [1797528214.294278183] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bev_node-9] [WARN] [1797528215.422830854] [bev_node]: no fresh local goal; withholding observation
+[bev_node-9] [WARN] [1797528217.323775022] [bev_node]: no fresh local goal; withholding observation
+[bev_node-9] [WARN] [1797528219.428349286] [bev_node]: no fresh local goal; withholding observation
+[planner_server-7] [WARN] [1797528220.752136153] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[local_goal_node-12] [INFO] [1797528220.794542312] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528220.974778886] [local_goal_node]: local_goal lookahead=0.68 m mode=curvature
+[local_goal_node-12] [INFO] [1797528221.174644043] [local_goal_node]: local_goal lookahead=0.66 m mode=curvature
+[local_goal_node-12] [INFO] [1797528221.374935306] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528221.575172121] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528222.074886470] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528222.274729143] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528222.536410554] [bev_node]: BEV 32x32, 18 frames, avg 0.2 ms, goal (0.57, 0.15) map
+[local_goal_node-12] [INFO] [1797528222.874894326] [local_goal_node]: local_goal lookahead=0.61 m mode=curvature
+[local_goal_node-12] [INFO] [1797528222.975800744] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.075159587] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.275065029] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.375382808] [local_goal_node]: local_goal lookahead=0.61 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.575654358] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.674935220] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528223.875239323] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528224.536817073] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.58, 0.11) map
+[local_goal_node-12] [INFO] [1797528224.575011228] [local_goal_node]: local_goal lookahead=0.62 m mode=curvature
+[local_goal_node-12] [INFO] [1797528224.674962476] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[local_goal_node-12] [INFO] [1797528224.775822269] [local_goal_node]: local_goal lookahead=0.65 m mode=curvature
+[local_goal_node-12] [INFO] [1797528224.975429773] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528225.375682716] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[local_goal_node-12] [INFO] [1797528225.575829079] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528225.675647533] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528225.875227345] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528225.975512957] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528226.075041844] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528226.475787240] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[bev_node-9] [INFO] [1797528226.536791291] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.75, 0.15) map
+[local_goal_node-12] [INFO] [1797528226.575167077] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528226.775508569] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528226.975526567] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.075112389] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.275368875] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.375530020] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.575656202] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.675357442] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.775461201] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528227.975292802] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.076138285] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.275939168] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.375238969] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.476206794] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[bev_node-9] [INFO] [1797528228.536718410] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.71, 0.17) map
+[local_goal_node-12] [INFO] [1797528228.675579880] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.775645592] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528228.975664184] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.077537617] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.175648903] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.377899357] [local_goal_node]: local_goal lookahead=0.66 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.476992312] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.675376526] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.777633193] [local_goal_node]: local_goal lookahead=0.68 m mode=curvature
+[local_goal_node-12] [INFO] [1797528229.878091275] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.075824799] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.175772974] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.276085373] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.476440418] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[bev_node-9] [INFO] [1797528230.536993449] [bev_node]: BEV 32x32, 19 frames, avg 0.3 ms, goal (0.67, 0.14) map
+[local_goal_node-12] [INFO] [1797528230.575453001] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.675642315] [local_goal_node]: local_goal lookahead=0.71 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.875406642] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528230.975589160] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.175990320] [local_goal_node]: local_goal lookahead=0.66 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.276771654] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.475832204] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.575471833] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.775899546] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.876503352] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528231.976203969] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.175804949] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.275697071] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.475687501] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[bev_node-9] [INFO] [1797528232.536932818] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.73, 0.16) map
+[local_goal_node-12] [INFO] [1797528232.575503976] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.675593377] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.875530668] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528232.975536494] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.075711818] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.176027766] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.375745333] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.475853136] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.575370335] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.675453109] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.876230526] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528233.976208269] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.175641003] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.275636811] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.375837581] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.475907451] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[bev_node-9] [INFO] [1797528234.537123281] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.78, 0.09) map
+[local_goal_node-12] [INFO] [1797528234.676258971] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.775903365] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.875850196] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528234.975620518] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.176338988] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.275721850] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.375627183] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.475617315] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.576271520] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.675611719] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.876175975] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528235.976168695] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.075864106] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.176067206] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.275633947] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.376255189] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.475701010] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[bev_node-9] [INFO] [1797528236.537152155] [bev_node]: BEV 32x32, 21 frames, avg 0.2 ms, goal (0.78, 0.10) map
+[local_goal_node-12] [INFO] [1797528236.575780294] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.776271128] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.875721872] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528236.975810980] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.075959870] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.176496254] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.275649896] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.475888260] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.575768223] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.675959966] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.775793109] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528237.976373298] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.076021004] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.175804390] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.275956912] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.376468121] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[bev_node-9] [INFO] [1797528238.537816013] [bev_node]: BEV 32x32, 19 frames, avg 0.2 ms, goal (0.78, 0.13) map
+[local_goal_node-12] [INFO] [1797528238.576029356] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.675815050] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.776242146] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528238.976279827] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.075785569] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.276017302] [local_goal_node]: local_goal lookahead=0.66 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.376021688] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.675848507] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.875884001] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528239.976332926] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528240.176043485] [local_goal_node]: local_goal lookahead=0.68 m mode=curvature
+[local_goal_node-12] [INFO] [1797528240.275813663] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528240.376515549] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528240.537767952] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.58, 0.09) map
+[local_goal_node-12] [INFO] [1797528240.776013214] [local_goal_node]: local_goal lookahead=0.62 m mode=curvature
+[local_goal_node-12] [INFO] [1797528240.875954381] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528241.176642761] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528241.776252683] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528241.875918709] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528242.537707314] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.55, 0.08) map
+[local_goal_node-12] [INFO] [1797528242.976080311] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528243.076166844] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528243.576156464] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528243.776119534] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528244.537923859] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.56, 0.02) map
+[bev_node-9] [INFO] [1797528246.537819430] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.37, 0.05) map
+[local_goal_node-12] [INFO] [1797528247.077895079] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528247.278575198] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528248.538227238] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.54, -0.03) map
+[bev_node-9] [INFO] [1797528250.537929021] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.50, -0.04) map
+[local_goal_node-12] [INFO] [1797528250.676400392] [local_goal_node]: local_goal lookahead=0.61 m mode=curvature
+[local_goal_node-12] [INFO] [1797528250.776892720] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528252.538114779] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.55, -0.00) map
+[bev_node-9] [INFO] [1797528254.538439960] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.51, -0.07) map
+[bev_node-9] [INFO] [1797528256.538490192] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.52, -0.05) map
+[local_goal_node-12] [INFO] [1797528257.076858504] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528257.276686396] [local_goal_node]: local_goal lookahead=0.61 m mode=curvature
+[local_goal_node-12] [INFO] [1797528257.376909341] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528258.538749835] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.60, -0.02) map
+[bev_node-9] [INFO] [1797528260.538790853] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.60, 0.03) map
+[local_goal_node-12] [INFO] [1797528261.676784962] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528261.777376946] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[local_goal_node-12] [INFO] [1797528261.877057128] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528261.977324088] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[local_goal_node-12] [INFO] [1797528262.076981176] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528262.277014765] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528262.378302393] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528262.477437885] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[bev_node-9] [INFO] [1797528262.538740912] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.79, 0.03) map
+[local_goal_node-12] [INFO] [1797528262.676872603] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528262.778219479] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.177771378] [local_goal_node]: local_goal lookahead=0.65 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.277400421] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.378047223] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.577758567] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.677572560] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.777286000] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528263.877188358] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.077463676] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.177262707] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.277356739] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.378278790] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[bev_node-9] [INFO] [1797528264.539111619] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.77, 0.06) map
+[local_goal_node-12] [INFO] [1797528264.577215092] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.677245389] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.779537666] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.877220057] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528264.979178928] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.177633152] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.277774624] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.377130318] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.577184838] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.677234805] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.777379633] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528265.977203026] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.077348720] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.177178337] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.377616879] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[bev_node-9] [INFO] [1797528266.538940255] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.79, 0.03) map
+[local_goal_node-12] [INFO] [1797528266.577069929] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.677249668] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.776982027] [local_goal_node]: local_goal lookahead=0.79 m mode=curvature
+[local_goal_node-12] [INFO] [1797528266.977022915] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.077238465] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.177143597] [local_goal_node]: local_goal lookahead=0.78 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.377089191] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.477296070] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.577687035] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.777002110] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.877169004] [local_goal_node]: local_goal lookahead=0.74 m mode=curvature
+[local_goal_node-12] [INFO] [1797528267.977670412] [local_goal_node]: local_goal lookahead=0.73 m mode=curvature
+[local_goal_node-12] [INFO] [1797528268.178163111] [local_goal_node]: local_goal lookahead=0.72 m mode=curvature
+[local_goal_node-12] [INFO] [1797528268.277211261] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[local_goal_node-12] [INFO] [1797528268.377758407] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[bev_node-9] [INFO] [1797528268.538975949] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.70, 0.06) map
+[local_goal_node-12] [INFO] [1797528268.577305450] [local_goal_node]: local_goal lookahead=0.69 m mode=curvature
+[local_goal_node-12] [INFO] [1797528268.777978886] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528268.877102770] [local_goal_node]: local_goal lookahead=0.67 m mode=curvature
+[local_goal_node-12] [INFO] [1797528269.077812202] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528269.277442838] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528269.377665172] [local_goal_node]: local_goal lookahead=0.62 m mode=curvature
+[local_goal_node-12] [INFO] [1797528269.477615396] [local_goal_node]: local_goal lookahead=0.61 m mode=curvature
+[local_goal_node-12] [INFO] [1797528269.677584110] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528270.539490460] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.61, 0.05) map
+[bev_node-9] [INFO] [1797528272.539079532] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.60, 0.02) map
+[bev_node-9] [INFO] [1797528274.539323059] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.58, -0.05) map
+[bev_node-9] [INFO] [1797528276.539335340] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.56, -0.16) map
+[bev_node-9] [INFO] [1797528278.539454937] [bev_node]: BEV 32x32, 20 frames, avg 0.3 ms, goal (0.54, -0.24) map
+[local_goal_node-12] [INFO] [1797528279.278781146] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528279.378645337] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528279.478666723] [local_goal_node]: local_goal lookahead=0.64 m mode=curvature
+[local_goal_node-12] [INFO] [1797528279.579168366] [local_goal_node]: local_goal lookahead=0.63 m mode=curvature
+[local_goal_node-12] [INFO] [1797528279.778126829] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528280.539818196] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.56, -0.23) map
+[local_goal_node-12] [INFO] [1797528281.279315984] [local_goal_node]: local_goal lookahead=0.68 m mode=curvature
+[local_goal_node-12] [INFO] [1797528281.478083144] [local_goal_node]: local_goal lookahead=0.77 m mode=curvature
+[local_goal_node-12] [INFO] [1797528281.678300306] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[bev_node-9] [INFO] [1797528282.540342317] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.76, -0.28) map
+[local_goal_node-12] [INFO] [1797528283.278188439] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528283.579045850] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528283.678255214] [local_goal_node]: local_goal lookahead=0.80 m mode=curvature
+[local_goal_node-12] [INFO] [1797528283.778162722] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528283.878413184] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528283.978362617] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[local_goal_node-12] [INFO] [1797528284.278512243] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528284.378701743] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528284.478538795] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[bev_node-9] [INFO] [1797528284.540104386] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.74, -0.18) map
+[local_goal_node-12] [INFO] [1797528284.678290623] [local_goal_node]: local_goal lookahead=0.76 m mode=curvature
+[local_goal_node-12] [INFO] [1797528284.778639512] [local_goal_node]: local_goal lookahead=0.75 m mode=curvature
+[local_goal_node-12] [INFO] [1797528284.878354097] [local_goal_node]: local_goal lookahead=0.70 m mode=curvature
+[local_goal_node-12] [INFO] [1797528285.078334926] [local_goal_node]: local_goal lookahead=0.62 m mode=curvature
+[local_goal_node-12] [INFO] [1797528285.278496470] [local_goal_node]: local_goal lookahead=0.60 m mode=curvature
+[bev_node-9] [INFO] [1797528286.540080673] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.51, -0.03) map
+[bev_node-9] [INFO] [1797528288.540208903] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.51, 0.12) map
+[bev_node-9] [INFO] [1797528290.540218068] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.35, 0.12) map
+[bev_node-9] [INFO] [1797528292.540513063] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.26, 0.10) map
+[bev_node-9] [INFO] [1797528294.540443261] [bev_node]: BEV 32x32, 20 frames, avg 0.2 ms, goal (0.26, 0.10) map
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[planner_server-7] [INFO] [1797528295.579798940] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797528295.579870666] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-7] [INFO] [1797528295.579923958] [planner_server]: Deactivating
+[planner_server-7] [INFO] [1797528295.579942343] [global_costmap.global_costmap]: Deactivating
+[bev_node-9] [INFO] [1797528295.579794547] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1797528295.579812509] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797528295.579801136] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797528295.579880500] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-8] [INFO] [1797528295.579911608] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[amcl-5] [INFO] [1797528295.579870558] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797528295.579923040] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1797528295.579967272] [amcl]: Deactivating
+[amcl-5] [INFO] [1797528295.579976470] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-6] [INFO] [1797528295.579975532] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797528295.580025258] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1797528295.580050030] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[safety_node-10] [INFO] [1797528295.580563758] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797528295.580908827] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797528295.580972184] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1797528295.581002010] [map_server]: Deactivating
+[map_server-4] [INFO] [1797528295.581009121] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [bash-13]: sending signal 'SIGINT' to process[bash-13]
+[INFO] [local_goal_node-12]: sending signal 'SIGINT' to process[local_goal_node-12]
+[INFO] [route_manager-11]: sending signal 'SIGINT' to process[route_manager-11]
+[INFO] [safety_node-10]: sending signal 'SIGINT' to process[safety_node-10]
+[INFO] [bev_node-9]: sending signal 'SIGINT' to process[bev_node-9]
+[INFO] [lifecycle_manager-8]: sending signal 'SIGINT' to process[lifecycle_manager-8]
+[INFO] [planner_server-7]: sending signal 'SIGINT' to process[planner_server-7]
+[INFO] [lifecycle_manager-6]: sending signal 'SIGINT' to process[lifecycle_manager-6]
+[INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+[INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 108, in main
+[local_goal_node-12]     rclpy.spin(node)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[local_goal_node-12]     executor.spin_once()
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[local_goal_node-12]     self._spin_once_impl(timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[local_goal_node-12]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 231, in main
+[bash-13]     rclpy.spin(node)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[local_goal_node-12]     return next(self._cb_iter)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[local_goal_node-12]     wait_set.wait(timeout_nsec)
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] During handling of the above exception, another exception occurred:
+[local_goal_node-12] 
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node", line 33, in <module>
+[local_goal_node-12]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'local_goal_node')())
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 110, in main
+[local_goal_node-12]     node.on_reset(None)
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 50, in on_reset
+[local_goal_node-12]     self.publish_status(self.tracker.invalid_status('reset'))
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 46, in publish_status
+[local_goal_node-12]     self.status_pub.publish(String(data=json.dumps(status, allow_nan=False)))
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[local_goal_node-12]     self.__publisher.publish(msg)
+[local_goal_node-12] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[local_goal_node-12] Error in sys.excepthook:
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[local_goal_node-12]     from apport.fileutils import likely_packaged, get_recent_crashes
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 5, in <module>
+[local_goal_node-12]     from apport.report import Report
+[local_goal_node-12]   File "/usr/lib/python3/dist-packages/apport/report.py", line 21, in <module>
+[local_goal_node-12]     from urllib.request import urlopen
+[local_goal_node-12]   File "/usr/lib/python3.10/urllib/request.py", line 88, in <module>
+[local_goal_node-12]     import http.client
+[local_goal_node-12]   File "/usr/lib/python3.10/http/client.py", line 1424, in <module>
+[local_goal_node-12]     import ssl
+[local_goal_node-12]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[local_goal_node-12]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[local_goal_node-12]   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+[local_goal_node-12]   File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+[local_goal_node-12]   File "<frozen importlib._bootstrap_external>", line 1012, in get_code
+[local_goal_node-12]   File "<frozen importlib._bootstrap_external>", line 672, in _compile_bytecode
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] Original exception was:
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 108, in main
+[local_goal_node-12]     rclpy.spin(node)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[local_goal_node-12]     executor.spin_once()
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[local_goal_node-12]     self._spin_once_impl(timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[local_goal_node-12]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[bash-13]     executor.spin_once()
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[bash-13]     self._spin_once_impl(timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[bash-13]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[bash-13]     return next(self._cb_iter)
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[bash-13]     wait_set.wait(timeout_nsec)
+[bash-13] KeyboardInterrupt
+[bash-13] 
+[bash-13] During handling of the above exception, another exception occurred:
+[bash-13] 
+[bash-13] Traceback (most recent call last):
+[bash-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 239, in <module>
+[bash-13]     main()
+[bash-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/src/rl_nav_pkg/rl_nav_pkg/policy_node.py", line 234, in main
+[bash-13]     node.destroy_node()
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[bash-13]     self.destroy_service(self._services[0])
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[bash-13]     service.destroy()
+[bash-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[bash-13]     self.__service.destroy_when_not_in_use()
+[bash-13] KeyboardInterrupt
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 232, in main
+[route_manager-11]     rclpy.spin(node)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_manager-11]     executor.spin_once()
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_manager-11]     self._spin_once_impl(timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[route_manager-11]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_manager-11]     return next(self._cb_iter)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[route_manager-11]     wait_set.wait(timeout_nsec)
+[route_manager-11] KeyboardInterrupt
+[route_manager-11] 
+[route_manager-11] During handling of the above exception, another exception occurred:
+[route_manager-11] 
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager", line 33, in <module>
+[route_manager-11]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'route_manager')())
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 234, in main
+[route_manager-11]     node.on_reset(None)
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 99, in on_reset
+[route_manager-11]     self.clear_path('reset')
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 70, in clear_path
+[route_manager-11]     self.publisher.publish(message)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[route_manager-11]     self.__publisher.publish(msg)
+[route_manager-11] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[route_manager-11] Error in sys.excepthook:
+[route_manager-11] Traceback (most recent call last):
+[local_goal_node-12]     return next(self._cb_iter)
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[local_goal_node-12]     wait_set.wait(timeout_nsec)
+[local_goal_node-12] KeyboardInterrupt
+[local_goal_node-12] 
+[local_goal_node-12] During handling of the above exception, another exception occurred:
+[local_goal_node-12] 
+[local_goal_node-12] Traceback (most recent call last):
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node", line 33, in <module>
+[local_goal_node-12]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'local_goal_node')())
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 110, in main
+[local_goal_node-12]     node.on_reset(None)
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 50, in on_reset
+[local_goal_node-12]     self.publish_status(self.tracker.invalid_status('reset'))
+[local_goal_node-12]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/local_goal_node.py", line 46, in publish_status
+[local_goal_node-12]     self.status_pub.publish(String(data=json.dumps(status, allow_nan=False)))
+[local_goal_node-12]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[local_goal_node-12]     self.__publisher.publish(msg)
+[local_goal_node-12] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[route_manager-11]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[route_manager-11]     from apport.fileutils import likely_packaged, get_recent_crashes
+[route_manager-11]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 5, in <module>
+[route_manager-11]     from apport.report import Report
+[route_manager-11]   File "/usr/lib/python3/dist-packages/apport/report.py", line 21, in <module>
+[route_manager-11]     from urllib.request import urlopen
+[route_manager-11]   File "/usr/lib/python3.10/urllib/request.py", line 88, in <module>
+[route_manager-11]     import http.client
+[route_manager-11]   File "/usr/lib/python3.10/http/client.py", line 1424, in <module>
+[route_manager-11]     import ssl
+[route_manager-11]   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+[route_manager-11]   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+[route_manager-11]   File "<frozen importlib._bootstrap>", line 664, in _load_unlocked
+[route_manager-11] KeyboardInterrupt
+[route_manager-11] 
+[route_manager-11] Original exception was:
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 232, in main
+[route_manager-11]     rclpy.spin(node)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_manager-11]     executor.spin_once()
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_manager-11]     self._spin_once_impl(timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[safety_node-10] [INFO] [1797528295.587353046] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_manager-11]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_manager-11]     return next(self._cb_iter)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[route_manager-11]     wait_set.wait(timeout_nsec)
+[route_manager-11] KeyboardInterrupt
+[route_manager-11] 
+[route_manager-11] During handling of the above exception, another exception occurred:
+[route_manager-11] 
+[route_manager-11] Traceback (most recent call last):
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager", line 33, in <module>
+[route_manager-11]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'route_manager')())
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 234, in main
+[route_manager-11]     node.on_reset(None)
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 99, in on_reset
+[route_manager-11]     self.clear_path('reset')
+[route_manager-11]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 70, in clear_path
+[route_manager-11]     self.publisher.publish(message)
+[route_manager-11]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[route_manager-11]     self.__publisher.publish(msg)
+[route_manager-11] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[bev_node-9] [INFO] [1797528295.590102627] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797528295.590331695] [amcl]: Cleaning up
+[map_server-4] [INFO] [1797528295.591531667] [map_server]: Cleaning up
+[map_server-4] [INFO] [1797528295.591584402] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[robot_state_publisher-2] [INFO] [1797528295.591631103] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797528295.595570844] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797528295.595638029] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-8] [INFO] [1797528295.597786308] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[map_server-4] [INFO] [1797528295.597845590] [map_server]: Destroying
+[amcl-5] [INFO] [1797528295.599871427] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-5] [INFO] [1797528295.602842402] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797528295.608698843] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797528295.615215302] [amcl]: Destroying
+[lifecycle_manager-6] [INFO] [1797528295.617113396] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2886810]
+[INFO] [bev_node-9]: process has finished cleanly [pid 2886869]
+[INFO] [safety_node-10]: process has finished cleanly [pid 2886882]
+[INFO] [map_server-4]: process has finished cleanly [pid 2886814]
+[INFO] [lifecycle_manager-8]: process has finished cleanly [pid 2886822]
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 2886818]
+[INFO] [amcl-5]: process has finished cleanly [pid 2886816]
+[INFO] [gzserver-1]: process has finished cleanly [pid 2886808]
+[ERROR] [local_goal_node-12]: process has died [pid 2886901, exit code 1, cmd '/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/local_goal_node --ros-args -r __node:=local_goal_node --params-file /tmp/launch_params_k_tosypk'].
+[ERROR] [route_manager-11]: process has died [pid 2886889, exit code 1, cmd '/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager --ros-args -r __node:=route_manager --params-file /tmp/launch_params_dfpdttp_'].
+[ERROR] [bash-13]: process has died [pid 2886912, exit code -2, cmd 'bash /home/qiqi/ros2/ROS2proj_review/training/scripts/run_policy.sh multimap_opt_s43_150k -p goal_mode:=local -p require_navigation_status:=true -p goal_stop_radius:=0.3 -p goal_hold_seconds:=1.0'].
+[planner_server-7] [INFO] [1797528296.139597265] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797528296.139658141] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797528296.150658744] [planner_server]: Cleaning up
+[planner_server-7] [INFO] [1797528296.153311769] [global_costmap.global_costmap]: Cleaning up
+[planner_server-7] [INFO] [1797528296.154815127] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797528296.154892094] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797528296.156865185] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797528296.157386613] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797528296.158021884] [global_costmap.global_costmap]: Destroying
+[planner_server-7] [INFO] [1797528296.161041511] [planner_server]: Destroying
+[INFO] [planner_server-7]: process has finished cleanly [pid 2886820]

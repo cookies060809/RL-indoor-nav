@@ -1,0 +1,485 @@
+[INFO] [launch]: All log files can be found below /home/qiqi/.ros/log/2026-12-18-03-17-23-276438-Ubuntu22-2941457
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [2941484]
+[INFO] [robot_state_publisher-2]: process started with pid [2941486]
+[INFO] [spawn_entity.py-3]: process started with pid [2941488]
+[INFO] [map_server-4]: process started with pid [2941490]
+[INFO] [amcl-5]: process started with pid [2941492]
+[INFO] [lifecycle_manager-6]: process started with pid [2941494]
+[INFO] [planner_server-7]: process started with pid [2941496]
+[INFO] [route_manager-8]: process started with pid [2941525]
+[INFO] [controller_server-9]: process started with pid [2941530]
+[INFO] [velocity_smoother-10]: process started with pid [2941534]
+[INFO] [lifecycle_manager-11]: process started with pid [2941542]
+[INFO] [safety_node-12]: process started with pid [2941561]
+[INFO] [path_follow_bridge-13]: process started with pid [2941571]
+[robot_state_publisher-2] [INFO] [1797535043.978739976] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1797535043.978782682] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1797535043.978786194] [robot_state_publisher]: got segment base_top_link
+[robot_state_publisher-2] [INFO] [1797535043.978788394] [robot_state_publisher]: got segment body_back_link
+[robot_state_publisher-2] [INFO] [1797535043.978790571] [robot_state_publisher]: got segment body_link
+[robot_state_publisher-2] [INFO] [1797535043.978792436] [robot_state_publisher]: got segment front_link
+[robot_state_publisher-2] [INFO] [1797535043.978794244] [robot_state_publisher]: got segment head_link
+[robot_state_publisher-2] [INFO] [1797535043.978796001] [robot_state_publisher]: got segment kinect2_camera_frame
+[robot_state_publisher-2] [INFO] [1797535043.978797955] [robot_state_publisher]: got segment kinect2_dock
+[robot_state_publisher-2] [INFO] [1797535043.978799878] [robot_state_publisher]: got segment kinect2_front_frame
+[robot_state_publisher-2] [INFO] [1797535043.978801735] [robot_state_publisher]: got segment kinect2_head_frame
+[robot_state_publisher-2] [INFO] [1797535043.978803607] [robot_state_publisher]: got segment kinect2_ir_optical_frame
+[robot_state_publisher-2] [INFO] [1797535043.978805519] [robot_state_publisher]: got segment kinect2_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1797535043.978807423] [robot_state_publisher]: got segment laser_link
+[map_server-4] [INFO] [1797535043.998987904] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1797535043.999067209] [map_server]: Creating
+[amcl-5] [INFO] [1797535043.988665019] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1797535043.989180406] [amcl]: Creating
+[lifecycle_manager-6] [INFO] [1797535043.978702453] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-6] [INFO] [1797535043.979446027] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-6] [INFO] [1797535044.005077128] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1797535044.005115848] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[planner_server-7] [INFO] [1797535044.005136455] [planner_server]: 
+[planner_server-7] 	planner_server lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797535044.005844302] [planner_server]: Creating
+[map_server-4] [INFO] [1797535044.005504146] [map_server]: Configuring
+[map_server-4] [INFO] [1797535044.005559824] [map_io]: Loading yaml file: /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.yaml
+[map_server-4] [INFO] [1797535044.005708650] [map_io]: resolution: 0.03
+[map_server-4] [INFO] [1797535044.005711787] [map_io]: origin[0]: -5.47
+[map_server-4] [INFO] [1797535044.005713475] [map_io]: origin[1]: -4.47
+[map_server-4] [INFO] [1797535044.005715179] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1797535044.005717162] [map_io]: free_thresh: 0.196
+[map_server-4] [INFO] [1797535044.005718919] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1797535044.005720907] [map_io]: mode: trinary
+[map_server-4] [INFO] [1797535044.005722965] [map_io]: negate: 0
+[map_server-4] [INFO] [1797535044.005830863] [map_io]: Loading image_file: /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.pgm
+[map_server-4] [INFO] [1797535044.014475497] [map_io]: Read map /home/qiqi/ros2/ROS2proj_review/maps/custom/clutter_open.pgm: 365 X 298 map @ 0.03 m/cell
+[lifecycle_manager-11] [INFO] [1797535044.017847938] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-11] [INFO] [1797535044.023079217] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-9] [INFO] [1797535044.034185670] [controller_server]: 
+[controller_server-9] 	controller_server lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1797535044.036485313] [controller_server]: Creating controller server
+[lifecycle_manager-6] [INFO] [1797535044.038783227] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1797535044.038939275] [amcl]: Configuring
+[amcl-5] [INFO] [1797535044.038998631] [amcl]: initTransforms
+[planner_server-7] [INFO] [1797535044.040049445] [global_costmap.global_costmap]: 
+[planner_server-7] 	global_costmap lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797535044.040290137] [global_costmap.global_costmap]: Creating Costmap
+[amcl-5] [INFO] [1797535044.048882815] [amcl]: initPubSub
+[safety_node-12] [INFO] [1797535044.049467232] [safety_node]: safety_node ready: candidate=/cmd_vel_nav_smoothed v_max=0.26 w_max=1.00
+[lifecycle_manager-11] [INFO] [1797535044.051322904] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1797535044.051353509] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[velocity_smoother-10] [INFO] [1797535044.052037764] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1797535044.054328660] [planner_server]: Configuring
+[planner_server-7] [INFO] [1797535044.054423132] [global_costmap.global_costmap]: Configuring
+[amcl-5] [INFO] [1797535044.054498837] [amcl]: Subscribed to map topic.
+[controller_server-9] [INFO] [1797535044.061745083] [local_costmap.local_costmap]: 
+[controller_server-9] 	local_costmap lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1797535044.061998882] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1797535044.061955863] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[planner_server-7] [INFO] [1797535044.065921265] [global_costmap.global_costmap]: Using plugin "static_layer"
+[map_server-4] [INFO] [1797535044.066039094] [map_server]: Activating
+[map_server-4] [INFO] [1797535044.066283096] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1797535044.067560672] [amcl]: Received a 365 X 298 map @ 0.030 m/pix
+[planner_server-7] [INFO] [1797535044.069229618] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-7] [INFO] [1797535044.071856477] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-7] [INFO] [1797535044.071889273] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797535044.072283658] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-7] [INFO] [1797535044.076928438] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-7] [INFO] [1797535044.076969955] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-7] [INFO] [1797535044.078082309] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-7] [INFO] [1797535044.108013441] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-7] [INFO] [1797535044.108040595] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797535044.108130336] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-7] [INFO] [1797535044.116690425] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 365 X 298 at 0.030000 m/pix
+[lifecycle_manager-11] [INFO] [1797535044.155267354] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-9] [INFO] [1797535044.155841274] [controller_server]: Configuring controller interface
+[controller_server-9] [INFO] [1797535044.156082196] [controller_server]: getting goal checker plugins..
+[controller_server-9] [INFO] [1797535044.156278317] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-9] [INFO] [1797535044.156299535] [local_costmap.local_costmap]: Configuring
+[controller_server-9] [INFO] [1797535044.161970443] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-9] [INFO] [1797535044.169775102] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[lifecycle_manager-6] [INFO] [1797535044.174501017] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1797535044.174536009] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[controller_server-9] [INFO] [1797535044.175205922] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-9] [INFO] [1797535044.175224246] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-9] [INFO] [1797535044.175597246] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-9] [INFO] [1797535044.194109837] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-9] [INFO] [1797535044.194870012] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-9] [INFO] [1797535044.194964686] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-9] [INFO] [1797535044.195674899] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-9] [INFO] [1797535044.195809730] [controller_server]: Setting transform_tolerance to 0.200000
+[amcl-5] [INFO] [1797535044.186118907] [amcl]: Activating
+[amcl-5] [INFO] [1797535044.186160588] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1797535044.186217377] [amcl]: Setting pose (0.000000): -1.380 -0.130 0.000
+[amcl-5] [INFO] [1797535044.186441129] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-9] [INFO] [1797535044.224782354] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-9] [INFO] [1797535044.226806587] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.227205946] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-9] [INFO] [1797535044.228974346] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.229378498] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-9] [INFO] [1797535044.230035166] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.230365823] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-9] [INFO] [1797535044.231484950] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.231830046] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-9] [INFO] [1797535044.232948031] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.233378868] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-9] [INFO] [1797535044.233975997] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.234397606] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-9] [INFO] [1797535044.235178208] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1797535044.235208988] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1797535044.245616064] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1797535044.245796655] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1797535044.248458465] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-7] [INFO] [1797535044.248562690] [planner_server]: Activating
+[planner_server-7] [INFO] [1797535044.248589579] [global_costmap.global_costmap]: Activating
+[planner_server-7] [INFO] [1797535044.248597785] [global_costmap.global_costmap]: Checking transform
+[planner_server-7] [INFO] [1797535044.248613606] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[lifecycle_manager-6] [INFO] [1797535044.300365595] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1797535044.300402699] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1797535044.300408447] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[spawn_entity.py-3] [INFO] [1797535044.325623658] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1797535044.325959875] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1797535044.327659614] [spawn_entity]: Waiting for entity xml on robot_description
+[path_follow_bridge-13] [INFO] [1797535044.365114852] [path_follow_bridge]: path_follow_bridge ready
+[spawn_entity.py-3] [INFO] [1797535044.549608186] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1797535044.549818610] [spawn_entity]: Waiting for service /spawn_entity
+[planner_server-7] [INFO] [1797535044.749188674] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1797535044.803985815] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1797535044.970765806] [wpb_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-3] [INFO] [1797535045.017891507] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [wpb_home]
+[gzserver-1] [INFO] [1797535045.129226690] [base_controller]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1797535045.130663570] [base_controller]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1797535045.132789806] [base_controller]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 2941488]
+[amcl-5] [INFO] [1797535045.236041860] [amcl]: createLaserObject
+[planner_server-7] [INFO] [1797535045.249384328] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-7] [INFO] [1797535045.748886165] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.931000 but the earliest data is at time 1.431000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-7] [INFO] [1797535046.249072987] [global_costmap.global_costmap]: start
+[planner_server-7] [INFO] [1797535047.252150397] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797535047.252960988] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797535047.356016259] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797535047.356067772] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-9] [INFO] [1797535047.356295849] [controller_server]: Activating
+[controller_server-9] [INFO] [1797535047.356325758] [local_costmap.local_costmap]: Activating
+[controller_server-9] [INFO] [1797535047.356332768] [local_costmap.local_costmap]: Checking transform
+[controller_server-9] [INFO] [1797535047.356400140] [local_costmap.local_costmap]: start
+[controller_server-9] [INFO] [1797535047.557124962] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797535047.660972047] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1797535047.661016137] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1797535047.662015583] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1797535047.662089773] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1797535047.765136345] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1797535047.765175318] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1797535047.765182429] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-7] [WARN] [1797535054.602467057] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[path_follow_bridge-13] [INFO] [1797535054.627032974] [path_follow_bridge]: follow_path send poses=557 key=(4.43, -2.07, 8.4, 557)
+[controller_server-9] [INFO] [1797535054.630033693] [controller_server]: Received a goal, begin computing control effort.
+[path_follow_bridge-13] [INFO] [1797535056.647607908] [path_follow_bridge]: follow_path send poses=528 key=(4.43, -2.07, 7.9, 528)
+[controller_server-9] [INFO] [1797535056.680522923] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535056.681332346] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535057.822188828] [path_follow_bridge]: follow_path send poses=528 key=(4.43, -2.07, 7.9, 528)
+[controller_server-9] [INFO] [1797535057.830464331] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535057.831343244] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535058.744844584] [path_follow_bridge]: follow_path send poses=492 key=(4.43, -2.07, 7.4, 492)
+[controller_server-9] [INFO] [1797535058.780535482] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535058.781329647] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535059.819141495] [path_follow_bridge]: follow_path send poses=492 key=(4.43, -2.07, 7.4, 492)
+[controller_server-9] [INFO] [1797535059.830697926] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535059.831355414] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535060.842350971] [path_follow_bridge]: follow_path send poses=455 key=(4.43, -2.07, 6.8, 455)
+[controller_server-9] [INFO] [1797535060.880301624] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535060.881183091] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535062.026353925] [path_follow_bridge]: follow_path send poses=455 key=(4.43, -2.07, 6.8, 455)
+[controller_server-9] [INFO] [1797535062.030312577] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535062.030871016] [path_follow_bridge]: follow_path result status=6
+[planner_server-7] [WARN] [1797535062.926287074] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[path_follow_bridge-13] [INFO] [1797535062.947634604] [path_follow_bridge]: follow_path send poses=424 key=(4.43, -2.07, 6.4, 424)
+[controller_server-9] [INFO] [1797535062.980966514] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535062.981863910] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535064.025311720] [path_follow_bridge]: follow_path send poses=424 key=(4.43, -2.07, 6.4, 424)
+[controller_server-9] [INFO] [1797535064.030429683] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535064.031856592] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535065.041181588] [path_follow_bridge]: follow_path send poses=388 key=(4.43, -2.07, 5.8, 388)
+[controller_server-9] [INFO] [1797535065.080368337] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535065.081317447] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535066.229239491] [path_follow_bridge]: follow_path send poses=388 key=(4.43, -2.07, 5.8, 388)
+[controller_server-9] [INFO] [1797535066.280273584] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535066.281260027] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535067.139661609] [path_follow_bridge]: follow_path send poses=350 key=(4.43, -2.07, 5.2, 350)
+[controller_server-9] [INFO] [1797535067.180655681] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535067.181650632] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535068.232125837] [path_follow_bridge]: follow_path send poses=350 key=(4.43, -2.07, 5.2, 350)
+[controller_server-9] [INFO] [1797535068.280662425] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535068.281525818] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535069.238687765] [path_follow_bridge]: follow_path send poses=311 key=(4.43, -2.07, 4.7, 311)
+[controller_server-9] [INFO] [1797535069.281248780] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535069.283454183] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535070.434899440] [path_follow_bridge]: follow_path send poses=311 key=(4.43, -2.07, 4.7, 311)
+[controller_server-9] [INFO] [1797535070.480444914] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535070.481145573] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535071.336618947] [path_follow_bridge]: follow_path send poses=276 key=(4.43, -2.07, 4.1, 276)
+[controller_server-9] [INFO] [1797535071.380373445] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535071.381545733] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535072.434489585] [path_follow_bridge]: follow_path send poses=276 key=(4.43, -2.07, 4.1, 276)
+[controller_server-9] [INFO] [1797535072.480594023] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535072.481569515] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535073.434881444] [path_follow_bridge]: follow_path send poses=234 key=(4.43, -2.07, 3.5, 234)
+[controller_server-9] [INFO] [1797535073.480308670] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535073.481270276] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535074.635214995] [path_follow_bridge]: follow_path send poses=234 key=(4.43, -2.07, 3.5, 234)
+[controller_server-9] [INFO] [1797535074.680441702] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535074.681557226] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535075.534110011] [path_follow_bridge]: follow_path send poses=198 key=(4.43, -2.07, 3.0, 198)
+[controller_server-9] [INFO] [1797535075.580586431] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535075.581565224] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535076.637736963] [path_follow_bridge]: follow_path send poses=198 key=(4.43, -2.07, 3.0, 198)
+[controller_server-9] [INFO] [1797535076.680782932] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535076.681788089] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535077.632324246] [path_follow_bridge]: follow_path send poses=166 key=(4.43, -2.07, 2.5, 166)
+[controller_server-9] [INFO] [1797535077.681055056] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535077.682285473] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535078.842050641] [path_follow_bridge]: follow_path send poses=166 key=(4.43, -2.07, 2.5, 166)
+[controller_server-9] [INFO] [1797535078.880737126] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535078.881462389] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535079.731220720] [path_follow_bridge]: follow_path send poses=133 key=(4.43, -2.07, 2.0, 133)
+[controller_server-9] [INFO] [1797535079.780306301] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535079.782202378] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535080.841833527] [path_follow_bridge]: follow_path send poses=133 key=(4.43, -2.07, 2.0, 133)
+[controller_server-9] [INFO] [1797535080.880306244] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535080.881812210] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535081.830138603] [path_follow_bridge]: follow_path send poses=94 key=(4.43, -2.07, 1.4, 94)
+[controller_server-9] [INFO] [1797535081.880791927] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535081.882006316] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535083.044615849] [path_follow_bridge]: follow_path send poses=94 key=(4.43, -2.07, 1.4, 94)
+[controller_server-9] [INFO] [1797535083.080700324] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535083.081370436] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535083.929860126] [path_follow_bridge]: follow_path send poses=61 key=(4.43, -2.07, 0.9, 61)
+[controller_server-9] [INFO] [1797535083.980754529] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535083.981445919] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535085.044775445] [path_follow_bridge]: follow_path send poses=61 key=(4.43, -2.07, 0.9, 61)
+[controller_server-9] [INFO] [1797535085.080331447] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535085.080980852] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535086.028226930] [path_follow_bridge]: follow_path send poses=30 key=(4.43, -2.07, 0.4, 30)
+[controller_server-9] [INFO] [1797535086.030457593] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535086.030969668] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535087.047724374] [path_follow_bridge]: follow_path send poses=30 key=(4.43, -2.07, 0.4, 30)
+[controller_server-9] [INFO] [1797535087.081471905] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535087.083296338] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535088.127881832] [path_follow_bridge]: follow_path send poses=19 key=(4.43, -2.07, 0.3, 19)
+[controller_server-9] [INFO] [1797535088.130629496] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535088.131180649] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535089.247627438] [path_follow_bridge]: follow_path send poses=19 key=(4.43, -2.07, 0.3, 19)
+[controller_server-9] [INFO] [1797535089.280491677] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535089.281137484] [path_follow_bridge]: follow_path result status=6
+[path_follow_bridge-13] [INFO] [1797535090.229314944] [path_follow_bridge]: follow_path send poses=14 key=(4.43, -2.07, 0.2, 14)
+[controller_server-9] [INFO] [1797535090.230647784] [controller_server]: Passing new path to controller.
+[path_follow_bridge-13] [INFO] [1797535090.231501203] [path_follow_bridge]: follow_path result status=6
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[controller_server-9] [INFO] [1797535090.981117125] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-9] [INFO] [1797535090.981179715] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-9] [INFO] [1797535090.981221171] [controller_server]: Deactivating
+[controller_server-9] [WARN] [1797535090.981232792] [controller_server]: [follow_path] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[velocity_smoother-10] [INFO] [1797535090.981117220] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-10] [INFO] [1797535090.981190430] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-10] [INFO] [1797535090.981221933] [velocity_smoother]: Deactivating
+[velocity_smoother-10] [INFO] [1797535090.981233094] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[safety_node-12] [INFO] [1797535090.981127660] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1797535090.981153342] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1797535090.981198330] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-11] [INFO] [1797535090.981218497] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[planner_server-7] [INFO] [1797535090.981156338] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797535090.981194359] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-7] [INFO] [1797535090.981225165] [planner_server]: Deactivating
+[planner_server-7] [INFO] [1797535090.981240692] [global_costmap.global_costmap]: Deactivating
+[lifecycle_manager-6] [INFO] [1797535090.981252823] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797535090.981287164] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1797535090.981303212] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[robot_state_publisher-2] [INFO] [1797535090.981321382] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797535090.981623970] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797535090.981682720] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1797535090.981721238] [map_server]: Deactivating
+[map_server-4] [INFO] [1797535090.981729845] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [path_follow_bridge-13]: sending signal 'SIGINT' to process[path_follow_bridge-13]
+[INFO] [safety_node-12]: sending signal 'SIGINT' to process[safety_node-12]
+[INFO] [lifecycle_manager-11]: sending signal 'SIGINT' to process[lifecycle_manager-11]
+[INFO] [velocity_smoother-10]: sending signal 'SIGINT' to process[velocity_smoother-10]
+[INFO] [controller_server-9]: sending signal 'SIGINT' to process[controller_server-9]
+[INFO] [route_manager-8]: sending signal 'SIGINT' to process[route_manager-8]
+[INFO] [planner_server-7]: sending signal 'SIGINT' to process[planner_server-7]
+[INFO] [lifecycle_manager-6]: sending signal 'SIGINT' to process[lifecycle_manager-6]
+[INFO] [amcl-5]: sending signal 'SIGINT' to process[amcl-5]
+[INFO] [map_server-4]: sending signal 'SIGINT' to process[map_server-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[amcl-5] [INFO] [1797535090.984262160] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797535090.984316478] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1797535090.984342309] [amcl]: Deactivating
+[amcl-5] [INFO] [1797535090.984349688] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[path_follow_bridge-13] Traceback (most recent call last):
+[path_follow_bridge-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/path_follow_bridge.py", line 120, in main
+[path_follow_bridge-13]     rclpy.spin(node)
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[path_follow_bridge-13]     executor.spin_once()
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[path_follow_bridge-13]     self._spin_once_impl(timeout_sec)
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[path_follow_bridge-13]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[path_follow_bridge-13]     return next(self._cb_iter)
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[path_follow_bridge-13]     wait_set.wait(timeout_nsec)
+[path_follow_bridge-13] KeyboardInterrupt
+[path_follow_bridge-13] 
+[path_follow_bridge-13] During handling of the above exception, another exception occurred:
+[path_follow_bridge-13] 
+[path_follow_bridge-13] Traceback (most recent call last):
+[path_follow_bridge-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/path_follow_bridge", line 33, in <module>
+[path_follow_bridge-13]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'path_follow_bridge')())
+[path_follow_bridge-13]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/path_follow_bridge.py", line 123, in main
+[path_follow_bridge-13]     node.destroy_node()
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1687, in destroy_node
+[path_follow_bridge-13]     self.destroy_subscription(self._subscriptions[0])
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1583, in destroy_subscription
+[path_follow_bridge-13]     subscription.destroy()
+[path_follow_bridge-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/subscription.py", line 80, in destroy
+[path_follow_bridge-13]     self.handle.destroy_when_not_in_use()
+[path_follow_bridge-13] KeyboardInterrupt
+[route_manager-8] Traceback (most recent call last):
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 232, in main
+[route_manager-8]     rclpy.spin(node)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_manager-8]     executor.spin_once()
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_manager-8]     self._spin_once_impl(timeout_sec)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[route_manager-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_manager-8]     return next(self._cb_iter)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[route_manager-8]     wait_set.wait(timeout_nsec)
+[route_manager-8] KeyboardInterrupt
+[route_manager-8] 
+[route_manager-8] During handling of the above exception, another exception occurred:
+[route_manager-8] 
+[route_manager-8] Traceback (most recent call last):
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager", line 33, in <module>
+[route_manager-8]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'route_manager')())
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 234, in main
+[route_manager-8]     node.on_reset(None)
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 99, in on_reset
+[route_manager-8]     self.clear_path('reset')
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 70, in clear_path
+[route_manager-8]     self.publisher.publish(message)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[route_manager-8]     self.__publisher.publish(msg)
+[route_manager-8] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[route_manager-8] Error in sys.excepthook:
+[route_manager-8] Traceback (most recent call last):
+[route_manager-8]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 72, in apport_excepthook
+[route_manager-8]     from apport.fileutils import likely_packaged, get_recent_crashes
+[route_manager-8]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 5, in <module>
+[route_manager-8]     from apport.report import Report
+[route_manager-8]   File "/usr/lib/python3/dist-packages/apport/report.py", line 21, in <module>
+[route_manager-8]     from urllib.request import urlopen
+[route_manager-8]   File "/usr/lib/python3.10/urllib/request.py", line 88, in <module>
+[route_manager-8]     import http.client
+[route_manager-8]   File "/usr/lib/python3.10/http/client.py", line 1424, in <module>
+[route_manager-8]     import ssl
+[route_manager-8]   File "/usr/lib/python3.10/ssl.py", line 99, in <module>
+[route_manager-8]     import _ssl             # if we can't import it, let the error propagate
+[route_manager-8] KeyboardInterrupt
+[route_manager-8] 
+[route_manager-8] Original exception was:
+[route_manager-8] Traceback (most recent call last):
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 232, in main
+[route_manager-8]     rclpy.spin(node)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[route_manager-8]     executor.spin_once()
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[route_manager-8]     self._spin_once_impl(timeout_sec)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[route_manager-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[route_manager-8]     return next(self._cb_iter)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[route_manager-8]     wait_set.wait(timeout_nsec)
+[route_manager-8] KeyboardInterrupt
+[route_manager-8] 
+[route_manager-8] During handling of the above exception, another exception occurred:
+[route_manager-8] 
+[route_manager-8] Traceback (most recent call last):
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager", line 33, in <module>
+[route_manager-8]     sys.exit(load_entry_point('rl-nav-pkg', 'console_scripts', 'route_manager')())
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 234, in main
+[route_manager-8]     node.on_reset(None)
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 99, in on_reset
+[route_manager-8]     self.clear_path('reset')
+[route_manager-8]   File "/home/qiqi/ros2/ROS2proj_review/ros2_ws/build/rl_nav_pkg/rl_nav_pkg/route_manager.py", line 70, in clear_path
+[route_manager-8]     self.publisher.publish(message)
+[route_manager-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+[route_manager-8]     self.__publisher.publish(msg)
+[route_manager-8] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[safety_node-12] [INFO] [1797535090.989293135] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-10] [INFO] [1797535090.991414337] [velocity_smoother]: Cleaning up
+[velocity_smoother-10] [INFO] [1797535090.991449453] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[map_server-4] [INFO] [1797535090.992209411] [map_server]: Cleaning up
+[map_server-4] [INFO] [1797535090.992415183] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-10] [INFO] [1797535090.992394156] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1797535090.992625783] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1797535090.993846950] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797535090.994708992] [amcl]: Cleaning up
+[velocity_smoother-10] [INFO] [1797535090.997122034] [velocity_smoother]: Destroying
+[map_server-4] [INFO] [1797535090.998223743] [map_server]: Destroying
+[amcl-5] [INFO] [1797535091.007494390] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-5] [INFO] [1797535091.008392844] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1797535091.011783189] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1797535091.011823437] [amcl]: Destroying
+[lifecycle_manager-6] [INFO] [1797535091.012605996] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[lifecycle_manager-11] [INFO] [1797535091.022513493] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1797535091.022735346] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[ERROR] [path_follow_bridge-13]: process has died [pid 2941571, exit code -2, cmd '/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/path_follow_bridge --ros-args -r __node:=path_follow_bridge --params-file /tmp/launch_params_my9bnpr3'].
+[controller_server-9] [WARN] [1797535091.030287205] [controller_server]: [follow_path] [ActionServer] Stopping the thread per request.
+[controller_server-9] [WARN] [1797535091.030340053] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-9] [INFO] [1797535091.030612572] [local_costmap.local_costmap]: Deactivating
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2941486]
+[INFO] [safety_node-12]: process has finished cleanly [pid 2941561]
+[INFO] [map_server-4]: process has finished cleanly [pid 2941490]
+[INFO] [velocity_smoother-10]: process has finished cleanly [pid 2941534]
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 2941494]
+[INFO] [amcl-5]: process has finished cleanly [pid 2941492]
+[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 2941542]
+[ERROR] [route_manager-8]: process has died [pid 2941525, exit code 1, cmd '/home/qiqi/ros2/ROS2proj_review/ros2_ws/install/rl_nav_pkg/lib/rl_nav_pkg/route_manager --ros-args -r __node:=route_manager --params-file /tmp/launch_params_d56dpkpr'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 2941484]
+[controller_server-9] [INFO] [1797535091.157039413] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-9] [INFO] [1797535091.167375088] [controller_server]: Cleaning up
+[controller_server-9] [INFO] [1797535091.167537178] [local_costmap.local_costmap]: Cleaning up
+[controller_server-9] [INFO] [1797535091.174189480] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-9] [INFO] [1797535091.174798231] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-9] [INFO] [1797535091.176636199] [local_costmap.local_costmap]: Destroying
+[controller_server-9] [INFO] [1797535091.179536675] [controller_server]: Destroying
+[planner_server-7] [INFO] [1797535091.249371161] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797535091.249425983] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797535091.259897480] [planner_server]: Cleaning up
+[planner_server-7] [INFO] [1797535091.262289102] [global_costmap.global_costmap]: Cleaning up
+[planner_server-7] [INFO] [1797535091.265900601] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797535091.266029922] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1797535091.267874915] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1797535091.268664539] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1797535091.269073605] [global_costmap.global_costmap]: Destroying
+[planner_server-7] [INFO] [1797535091.271802385] [planner_server]: Destroying
+[INFO] [controller_server-9]: process has finished cleanly [pid 2941530]
+[INFO] [planner_server-7]: process has finished cleanly [pid 2941496]

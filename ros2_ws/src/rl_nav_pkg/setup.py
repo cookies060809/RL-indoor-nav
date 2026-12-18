@@ -18,5 +18,6 @@ setup(
         'policy_node = rl_nav_pkg.policy_node:main',
         'route_manager = rl_nav_pkg.route_manager:main',
         'local_goal_node = rl_nav_pkg.local_goal_node:main',
+        'path_follow_bridge = rl_nav_pkg.path_follow_bridge:main',
     ]},
 )

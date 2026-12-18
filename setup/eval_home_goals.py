@@ -37,8 +37,10 @@ COLUMNS = ['wall', 'sim', 'x', 'y', 'nav_ready', 'nav_reached', 'nav_reason',
            'nav_distance', 'nav_generation', 'safety_estop', 'safety_reason',
            'cmd_v', 'cmd_w', 'rl_v', 'rl_w', 'plan_reason',
            'map_x', 'map_y', 'dist_goal', 'min_scan', 'obs_x', 'obs_y', 'dist_obs']
-STACK_SCRIPT = {'ppo': 'run_ppo_home.sh', 'nav2': 'run_nav2_home.sh'}
-READY_SECONDS = {'ppo': 120.0, 'nav2': 150.0}
+STACK_SCRIPT = {'ppo': 'run_ppo_home.sh', 'nav2': 'run_nav2_home.sh',
+                'fair_ppo': 'run_fair_ppo.sh', 'fair_nav2': 'run_fair_nav2.sh'}
+READY_SECONDS = {'ppo': 120.0, 'nav2': 150.0, 'fair_ppo': 120.0, 'fair_nav2': 150.0}
+FAIR_NAV2_NODES = ('planner_server', 'controller_server', 'velocity_smoother')
 # Neither outcome is evidence about the policy: one means the stack never came up,
 # the other means it came up somewhere else.
 RETRY_REASONS = frozenset(('stack_not_ready', 'stack_exited', 'spawn_offset'))
@@ -118,7 +120,7 @@ def parse_points(text, with_yaw):
 
 
 class Recorder(Node):
-    def __init__(self, nav2_check=False):
+    def __init__(self, nav2_check=False, lifecycle_nodes=None):
         super().__init__('eval_recorder', parameter_overrides=[])
         self.set_parameters([rclpy.parameter.Parameter(
             'use_sim_time', rclpy.Parameter.Type.BOOL, True)])
@@ -150,9 +152,10 @@ class Recorder(Node):
         self.reset_pub = self.create_publisher(Empty, '/policy_reset', 10)
         self.lifecycle_clients = {}
         if nav2_check:
+            nodes = lifecycle_nodes or NAV2_LIFECYCLE_NODES
             self.lifecycle_clients = {
                 name: self.create_client(GetState, f'/{name}/get_state')
-                for name in NAV2_LIFECYCLE_NODES}
+                for name in nodes}
 
     def on_odom(self, m):
         self.odom = (m.pose.pose.position.x, m.pose.pose.position.y)
@@ -235,7 +238,8 @@ STACK_SCRIPTS = frozenset(('local_goal_node', 'policy_node', 'policy_node.py',
                            'route_manager', 'route_manager.py', 'bev_node', 'safety_node',
                            'moving_obstacle', 'moving_obstacle.py', 'spawn_entity.py',
                            'run_ppo_home.sh', 'run_nav2_home.sh', 'run_rl_nav.sh',
-                           'run_obstacle.sh'))
+                           'run_obstacle.sh', 'run_fair_ppo.sh', 'run_fair_nav2.sh',
+                           'path_follow_bridge', 'path_follow_bridge.py'))
 
 
 def is_stack_process(argv):
@@ -349,7 +353,8 @@ def run_episode(start, goal, log_path, args):
     # `Time()` lookup with the previous stack's pose, because that transform is
     # stamped later in the restarted sim clock, and every map-based number then
     # freezes on the old pose until the cache ages out.
-    node = Recorder(nav2_check=(args.stack == 'nav2'))
+    node = Recorder(nav2_check=(args.stack in ('nav2', 'fair_nav2')),
+                    lifecycle_nodes=FAIR_NAV2_NODES if args.stack == 'fair_nav2' else None)
     log = open(log_path, 'w', encoding='utf-8')
     command = ['bash', os.path.join(ROOT, 'setup', STACK_SCRIPT[args.stack]),
                'rviz:=false', 'gui:=false',
@@ -360,7 +365,7 @@ def run_episode(start, goal, log_path, args):
         command.append(f'world:={args.world}')
     if args.map_yaml:
         command.append(f'map_yaml:={args.map_yaml}')
-    if args.stack == 'ppo' and args.model_id:
+    if args.stack in ('ppo', 'fair_ppo', 'fair_nav2') and args.model_id:
         command.append(f'model_id:={args.model_id}')
     proc = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True, env=env)
@@ -411,7 +416,7 @@ def run_episode(start, goal, log_path, args):
             # different route and the goal is a different goal.
             result['reason'] = 'spawn_offset'
             return result
-        if args.stack == 'nav2':
+        if args.stack in ('nav2', 'fair_nav2'):
             # A goal sent while bt_navigator is still configuring is dropped, and
             # lifecycle_manager can abort bringup on a transient get_state timeout.
             nav_deadline = time.monotonic() + 30.0
@@ -534,7 +539,7 @@ def run_episode(start, goal, log_path, args):
                 result['goal_republishes'] += 1
                 node.send_goal(*goal)
             if elapsed_sim > args.sim_timeout or elapsed_wall > args.wall_timeout:
-                result['reason'] = 'timeout' if args.stack == 'nav2' or not first_status \
+                result['reason'] = 'timeout' if args.stack in ('nav2', 'fair_nav2') or not first_status \
                     else 'no_navigation_status'
                 break
             if proc.poll() is not None:
@@ -723,7 +728,8 @@ def main():
     summary = {
         'tag': args.tag,
         'protocol': 'first_goal_sim_hold_v1',
-        'lookahead_override_m': os.environ.get('NAV_LOOKAHEAD_M') if args.stack == 'ppo' else None,
+        'lookahead_override_m': os.environ.get('NAV_LOOKAHEAD_M') if args.stack in ('ppo', 'fair_ppo') else None,
+        'lookahead_mode': os.environ.get('NAV_LOOKAHEAD_MODE') if args.stack in ('ppo', 'fair_ppo') else None,
         'stack': args.stack,
         'model_id': args.model_id,
         'date': datetime.now(timezone.utc).isoformat(timespec='seconds'),

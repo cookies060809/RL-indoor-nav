@@ -8,11 +8,14 @@ from rclpy.action import ActionClient
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
+from rclpy.time import Time
+from rclpy.duration import Duration
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Path
 from nav2_msgs.action import ComputePathToPose
 from std_msgs.msg import Empty, String
+import tf2_ros
 from .path_tracking import GoalEpoch
 
 
@@ -21,7 +24,9 @@ class RouteManager(Node):
         super().__init__('route_manager')
         for name, value in [('planner_action', '/compute_path_to_pose'), ('goal_topic', '/goal_pose'),
                             ('path_topic', '/global_path'), ('server_timeout', 5.0),
-                            ('planning_timeout', 10.0), ('replan_period', 2.0)]:
+                            ('planning_timeout', 10.0), ('replan_period', 2.0),
+                            ('blocked_timeout', 2.0), ('blocked_progress', 0.05),
+                            ('blocked_min_rl_v', 0.05)]:
             self.declare_parameter(name, value)
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
                          reliability=ReliabilityPolicy.RELIABLE)
@@ -30,23 +35,58 @@ class RouteManager(Node):
         self.client = ActionClient(self, ComputePathToPose, self.get_parameter('planner_action').value)
         self.create_subscription(PoseStamped, self.get_parameter('goal_topic').value, self.on_goal, 10)
         self.create_subscription(Empty, '/policy_reset', self.on_reset, 10)
+        self.create_subscription(String, '/safety/status', self.on_safety, 10)
+        self.create_subscription(Twist, '/cmd_vel_rl', self.on_rl, 10)
+        self.buffer = tf2_ros.Buffer()
+        self.listener = tf2_ros.TransformListener(self.buffer, self)
         self.epoch = GoalEpoch()
         self.pending = self.inflight = self.goal_handle = self.active_goal = None
         self.started = self.last_plan = 0.0
         self.last_sim = None
+        self.safety_reason = 'ok'
+        self.rl_v = 0.0
+        self.blocked_start_pose = None
+        self.blocked_since_sim = None
+        self.blocked_seconds = 0.0
+        self.last_blocked_seconds = 0.0
+        self.blocked_replans = 0
         self.steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
         self.create_timer(0.1, self.tick, clock=self.steady_clock)
         self.clear_path('waiting_for_goal')
 
-    def report(self, reason):
-        self.status_pub.publish(String(data=json.dumps({'reason': reason, 'goal_generation': self.epoch.current})))
+    def report(self, reason, **extra):
+        payload = {'reason': reason, 'goal_generation': self.epoch.current}
+        if self.blocked_replans:
+            payload['blocked_replans'] = self.blocked_replans
+        if self.last_blocked_seconds > 0:
+            payload['last_blocked_seconds'] = round(self.last_blocked_seconds, 3)
+        payload.update(extra)
+        self.status_pub.publish(String(data=json.dumps(payload)))
 
-    def clear_path(self, reason):
+    def clear_path(self, reason, **extra):
         message = Path()
         message.header.frame_id = 'map'
         message.header.stamp = self.get_clock().now().to_msg()
         self.publisher.publish(message)
-        self.report(reason)
+        self.report(reason, **extra)
+
+    def on_safety(self, message):
+        try:
+            data = json.loads(message.data)
+        except (TypeError, ValueError):
+            return
+        self.safety_reason = str(data.get('reason', 'ok'))
+
+    def on_rl(self, message):
+        self.rl_v = float(message.linear.x)
+
+    def _current_pose(self):
+        try:
+            tf = self.buffer.lookup_transform('map', 'base_footprint', Time(),
+                                              timeout=Duration(seconds=0.02))
+        except (tf2_ros.TransformException, ValueError):
+            return None
+        return tf.transform.translation.x, tf.transform.translation.y
 
     def on_reset(self, _message):
         self.epoch.replace()
@@ -54,6 +94,8 @@ class RouteManager(Node):
         if self.goal_handle is not None:
             self.goal_handle.cancel_goal_async()
         self.goal_handle = self.inflight = None
+        self.blocked_start_pose = self.blocked_since_sim = None
+        self.blocked_seconds = 0.0
         self.clear_path('reset')
 
     def on_goal(self, message):
@@ -136,6 +178,40 @@ class RouteManager(Node):
         self.report('path_ready')
         self.try_plan()
 
+    def _check_blocked(self, now, sim_s):
+        timeout = float(self.get_parameter('blocked_timeout').value)
+        if timeout <= 0:
+            return
+        condition = (self.safety_reason in ('footprint_overlap', 'braking_sweep')
+                     and self.rl_v > float(self.get_parameter('blocked_min_rl_v').value))
+        if not condition:
+            self.blocked_start_pose = self.blocked_since_sim = None
+            self.blocked_seconds = 0.0
+            return
+        pose = self._current_pose()
+        if pose is None:
+            return
+        if (self.blocked_start_pose is None
+                or math.dist(pose, self.blocked_start_pose) > float(self.get_parameter('blocked_progress').value)):
+            self.blocked_start_pose = pose
+            self.blocked_since_sim = sim_s
+            self.blocked_seconds = 0.0
+            return
+        self.blocked_seconds = max(0.0, sim_s - self.blocked_since_sim)
+        if self.blocked_seconds < timeout:
+            return
+        duration = self.blocked_seconds
+        self.last_blocked_seconds = duration
+        self.blocked_replans += 1
+        self.get_logger().info(
+            f'blocked_replan seconds={duration:.2f} reason={self.safety_reason} rl_v={self.rl_v:.3f}')
+        self.blocked_start_pose = self.blocked_since_sim = None
+        self.blocked_seconds = 0.0
+        self.clear_path('blocked_replan', blocked_seconds=round(duration, 3),
+                        safety_reason=self.safety_reason, rl_v=round(self.rl_v, 3))
+        if self.active_goal is not None and self.inflight is None:
+            self.pending = (self.epoch.current, self.active_goal, now)
+
     def tick(self):
         now, sim = time.monotonic(), self.get_clock().now().nanoseconds
         if self.last_sim is not None and sim < self.last_sim - 500_000_000:
@@ -147,6 +223,7 @@ class RouteManager(Node):
         if (self.active_goal is not None and self.pending is None and self.inflight is None
                 and now - self.last_plan >= self.get_parameter('replan_period').value):
             self.pending = (self.epoch.current, self.active_goal, now)
+        self._check_blocked(now, sim / 1e9)
         self.try_plan()
 
 
