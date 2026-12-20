@@ -2,7 +2,11 @@
 
 [下载 PPT 素材包](ppt_assets.zip) · [12 页编排框架](OUTLINE.md) · [16 秒建图延时片](video/04_mapping.mp4) · [40 秒动态横穿实录](video/11_crossing.mp4) · [36 秒静态精停](video/11_precision.mp4)
 
-![扫地机器人横穿后恢复导航](precision/crossing.png)
+**12 月 21 日新增**  [47 秒 Gazebo 与 RViz 运行窗口实录](recordings/window_demo.mp4) · [两次运行的独立原片、上一轮无字幕视频和采样记录](recordings/README.md)
+
+![Gazebo 和 RViz 窗口实录](recordings/window_poster.png)
+
+第 11 页若播放窗口实录，使用该次停车误差 **6.4 cm** 和 **8 次安全干预**。以下 6.0 cm 对应 12 月 20 日的俯视相机演示。
 
 **演示与对照分开讲。** 本次在 Gazebo 窄门场景沿预设路线采集激光，使用 slam_toolbox 建图，保存并重载后逐格核对一致。新版演示收紧到达半径并调整 AMCL。静态停车误差 6.5 cm，动态第 3 次停车误差 6.0 cm。动态第 1 次因规划失败中止，第 2 次交会过近。三次配置或启动时序不同，结果独立于 30 项对照。[四次补测与旧版动态原始记录](precision/README.md) · [原 30 cm 版本加目标标记](video/11_marked.mp4) · [地图文件、重载检查与复现说明](slam/README.md)
 
