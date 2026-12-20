@@ -1,0 +1,591 @@
+{
+  "schema": "holdout_gazebo_pairs_v1",
+  "clearance_m": 0.3,
+  "selection": {
+    "seed": 20261219,
+    "per_map": 10,
+    "min_clearance_m": 0.35,
+    "min_existing_endpoint_sep_m": 0.75,
+    "min_selected_endpoint_sep_m": 0.75,
+    "distance_bins_straight_m": [
+      [
+        2.5,
+        4.2
+      ],
+      [
+        4.2,
+        5.6
+      ],
+      [
+        5.6,
+        8.0
+      ]
+    ],
+    "bin_counts": [
+      3,
+      4,
+      3
+    ],
+    "start_yaw": "stratified cardinal headings {0, pi/2, pi, -pi/2} balanced per map; path_heading_rad recorded separately",
+    "generator": "review/make_holdout.py"
+  },
+  "maps": {
+    "home": {
+      "map_yaml": "map.yaml",
+      "pairs": [
+        {
+          "id": "home_00",
+          "map": "home",
+          "start_map": [
+            4.28,
+            2.91,
+            3.142
+          ],
+          "goal_map": [
+            3.07,
+            -0.93
+          ],
+          "straight_line_m": 4.023,
+          "path_grid_m": 10.56,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.78,
+          "goal_clearance_m": 0.39
+        },
+        {
+          "id": "home_01",
+          "map": "home",
+          "start_map": [
+            -3.41,
+            -1.23,
+            0.0
+          ],
+          "goal_map": [
+            -1.4,
+            1.68
+          ],
+          "straight_line_m": 3.537,
+          "path_grid_m": 6.6,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.869,
+          "goal_clearance_m": 0.485
+        },
+        {
+          "id": "home_02",
+          "map": "home",
+          "start_map": [
+            -2.06,
+            3.54,
+            -1.571
+          ],
+          "goal_map": [
+            0.61,
+            0.51
+          ],
+          "straight_line_m": 4.039,
+          "path_grid_m": 5.7,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.39,
+          "goal_clearance_m": 0.77
+        },
+        {
+          "id": "home_03",
+          "map": "home",
+          "start_map": [
+            2.05,
+            0.57,
+            1.571
+          ],
+          "goal_map": [
+            -2.42,
+            -0.45
+          ],
+          "straight_line_m": 4.585,
+          "path_grid_m": 5.49,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.483,
+          "goal_clearance_m": 0.828
+        },
+        {
+          "id": "home_04",
+          "map": "home",
+          "start_map": [
+            -2.54,
+            2.43,
+            0.0
+          ],
+          "goal_map": [
+            -0.17,
+            -1.56
+          ],
+          "straight_line_m": 4.641,
+          "path_grid_m": 6.36,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 1.072,
+          "goal_clearance_m": 1.205
+        },
+        {
+          "id": "home_05",
+          "map": "home",
+          "start_map": [
+            3.22,
+            0.12,
+            3.142
+          ],
+          "goal_map": [
+            0.25,
+            -3.24
+          ],
+          "straight_line_m": 4.484,
+          "path_grid_m": 6.33,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.532,
+          "goal_clearance_m": 0.715
+        },
+        {
+          "id": "home_06",
+          "map": "home",
+          "start_map": [
+            -2.99,
+            1.08,
+            1.571
+          ],
+          "goal_map": [
+            -0.77,
+            -2.49
+          ],
+          "straight_line_m": 4.204,
+          "path_grid_m": 6.45,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.57,
+          "goal_clearance_m": 0.484
+        },
+        {
+          "id": "home_07",
+          "map": "home",
+          "start_map": [
+            3.29,
+            -1.89,
+            -1.571
+          ],
+          "goal_map": [
+            -3.23,
+            2.01
+          ],
+          "straight_line_m": 7.589,
+          "path_grid_m": 10.41,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.48,
+          "goal_clearance_m": 1.435
+        },
+        {
+          "id": "home_08",
+          "map": "home",
+          "start_map": [
+            -0.56,
+            -3.42,
+            0.0
+          ],
+          "goal_map": [
+            -1.46,
+            2.76
+          ],
+          "straight_line_m": 6.245,
+          "path_grid_m": 7.08,
+          "path_heading_rad": 1.571,
+          "start_clearance_m": 0.39,
+          "goal_clearance_m": 0.475
+        },
+        {
+          "id": "home_09",
+          "map": "home",
+          "start_map": [
+            -0.67,
+            -0.51,
+            1.571
+          ],
+          "goal_map": [
+            4.63,
+            3.57
+          ],
+          "straight_line_m": 6.696,
+          "path_grid_m": 9.39,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.911,
+          "goal_clearance_m": 0.375
+        }
+      ]
+    },
+    "rooms_narrow": {
+      "map_yaml": "rooms_narrow.yaml",
+      "pairs": [
+        {
+          "id": "rooms_narrow_00",
+          "map": "rooms_narrow",
+          "start_map": [
+            -2.96,
+            0.79,
+            1.571
+          ],
+          "goal_map": [
+            -1.51,
+            -2.98
+          ],
+          "straight_line_m": 4.045,
+          "path_grid_m": 5.22,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.927,
+          "goal_clearance_m": 0.48
+        },
+        {
+          "id": "rooms_narrow_01",
+          "map": "rooms_narrow",
+          "start_map": [
+            2.72,
+            2.42,
+            0.0
+          ],
+          "goal_map": [
+            2.0,
+            -0.22
+          ],
+          "straight_line_m": 2.736,
+          "path_grid_m": 3.36,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.43,
+          "goal_clearance_m": 0.45
+        },
+        {
+          "id": "rooms_narrow_02",
+          "map": "rooms_narrow",
+          "start_map": [
+            -1.96,
+            -3.61,
+            1.571
+          ],
+          "goal_map": [
+            -2.53,
+            -0.34
+          ],
+          "straight_line_m": 3.319,
+          "path_grid_m": 3.84,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.39,
+          "goal_clearance_m": 1.5
+        },
+        {
+          "id": "rooms_narrow_03",
+          "map": "rooms_narrow",
+          "start_map": [
+            -0.71,
+            1.4,
+            -1.571
+          ],
+          "goal_map": [
+            2.99,
+            -1.94
+          ],
+          "straight_line_m": 4.97,
+          "path_grid_m": 7.32,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.433,
+          "goal_clearance_m": 0.474
+        },
+        {
+          "id": "rooms_narrow_04",
+          "map": "rooms_narrow",
+          "start_map": [
+            -5.08,
+            3.22,
+            0.0
+          ],
+          "goal_map": [
+            -5.12,
+            -1.99
+          ],
+          "straight_line_m": 5.22,
+          "path_grid_m": 5.25,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.42,
+          "goal_clearance_m": 0.39
+        },
+        {
+          "id": "rooms_narrow_05",
+          "map": "rooms_narrow",
+          "start_map": [
+            0.17,
+            -1.69,
+            3.142
+          ],
+          "goal_map": [
+            -2.42,
+            2.45
+          ],
+          "straight_line_m": 4.878,
+          "path_grid_m": 9.36,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.93,
+          "goal_clearance_m": 0.433
+        },
+        {
+          "id": "rooms_narrow_06",
+          "map": "rooms_narrow",
+          "start_map": [
+            0.95,
+            -1.54,
+            -1.571
+          ],
+          "goal_map": [
+            -1.63,
+            1.84
+          ],
+          "straight_line_m": 4.26,
+          "path_grid_m": 7.05,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 1.221,
+          "goal_clearance_m": 0.6
+        },
+        {
+          "id": "rooms_narrow_07",
+          "map": "rooms_narrow",
+          "start_map": [
+            0.79,
+            0.46,
+            3.142
+          ],
+          "goal_map": [
+            -5.12,
+            1.07
+          ],
+          "straight_line_m": 5.94,
+          "path_grid_m": 6.51,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.36,
+          "goal_clearance_m": 0.39
+        },
+        {
+          "id": "rooms_narrow_08",
+          "map": "rooms_narrow",
+          "start_map": [
+            2.92,
+            1.63,
+            1.571
+          ],
+          "goal_map": [
+            -4.79,
+            0.25
+          ],
+          "straight_line_m": 7.833,
+          "path_grid_m": 9.57,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.395,
+          "goal_clearance_m": 0.72
+        },
+        {
+          "id": "rooms_narrow_09",
+          "map": "rooms_narrow",
+          "start_map": [
+            -2.11,
+            -2.44,
+            0.0
+          ],
+          "goal_map": [
+            3.43,
+            -0.82
+          ],
+          "straight_line_m": 5.782,
+          "path_grid_m": 12.99,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 1.08,
+          "goal_clearance_m": 0.78
+        }
+      ]
+    },
+    "clutter_open": {
+      "map_yaml": "clutter_open.yaml",
+      "pairs": [
+        {
+          "id": "clutter_open_00",
+          "map": "clutter_open",
+          "start_map": [
+            -2.69,
+            0.41,
+            0.0
+          ],
+          "goal_map": [
+            -1.25,
+            3.29
+          ],
+          "straight_line_m": 3.22,
+          "path_grid_m": 4.32,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.42,
+          "goal_clearance_m": 0.72
+        },
+        {
+          "id": "clutter_open_01",
+          "map": "clutter_open",
+          "start_map": [
+            3.27,
+            0.71,
+            1.571
+          ],
+          "goal_map": [
+            -0.45,
+            -0.65
+          ],
+          "straight_line_m": 3.957,
+          "path_grid_m": 5.19,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.781,
+          "goal_clearance_m": 0.75
+        },
+        {
+          "id": "clutter_open_02",
+          "map": "clutter_open",
+          "start_map": [
+            -1.13,
+            2.26,
+            -1.571
+          ],
+          "goal_map": [
+            1.17,
+            -0.08
+          ],
+          "straight_line_m": 3.288,
+          "path_grid_m": 4.65,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.69,
+          "goal_clearance_m": 0.54
+        },
+        {
+          "id": "clutter_open_03",
+          "map": "clutter_open",
+          "start_map": [
+            -2.94,
+            1.91,
+            1.571
+          ],
+          "goal_map": [
+            -1.31,
+            -3.4
+          ],
+          "straight_line_m": 5.552,
+          "path_grid_m": 6.93,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 1.091,
+          "goal_clearance_m": 0.446
+        },
+        {
+          "id": "clutter_open_04",
+          "map": "clutter_open",
+          "start_map": [
+            2.89,
+            -0.38,
+            1.571
+          ],
+          "goal_map": [
+            -1.94,
+            2.29
+          ],
+          "straight_line_m": 5.519,
+          "path_grid_m": 7.5,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.45,
+          "goal_clearance_m": 0.977
+        },
+        {
+          "id": "clutter_open_05",
+          "map": "clutter_open",
+          "start_map": [
+            2.89,
+            2.59,
+            0.0
+          ],
+          "goal_map": [
+            2.98,
+            -1.96
+          ],
+          "straight_line_m": 4.561,
+          "path_grid_m": 5.37,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.446,
+          "goal_clearance_m": 0.39
+        },
+        {
+          "id": "clutter_open_06",
+          "map": "clutter_open",
+          "start_map": [
+            2.7,
+            1.75,
+            0.0
+          ],
+          "goal_map": [
+            0.72,
+            -2.77
+          ],
+          "straight_line_m": 4.944,
+          "path_grid_m": 6.51,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.51,
+          "goal_clearance_m": 0.63
+        },
+        {
+          "id": "clutter_open_07",
+          "map": "clutter_open",
+          "start_map": [
+            -2.09,
+            3.1,
+            3.142
+          ],
+          "goal_map": [
+            3.75,
+            -0.22
+          ],
+          "straight_line_m": 6.731,
+          "path_grid_m": 9.18,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.9,
+          "goal_clearance_m": 0.626
+        },
+        {
+          "id": "clutter_open_08",
+          "map": "clutter_open",
+          "start_map": [
+            1.03,
+            -3.64,
+            -1.571
+          ],
+          "goal_map": [
+            1.36,
+            3.61
+          ],
+          "straight_line_m": 7.267,
+          "path_grid_m": 8.07,
+          "path_heading_rad": 0.0,
+          "start_clearance_m": 0.36,
+          "goal_clearance_m": 0.39
+        },
+        {
+          "id": "clutter_open_09",
+          "map": "clutter_open",
+          "start_map": [
+            1.12,
+            -1.94,
+            3.142
+          ],
+          "goal_map": [
+            -3.08,
+            2.75
+          ],
+          "straight_line_m": 6.288,
+          "path_grid_m": 8.88,
+          "path_heading_rad": 3.142,
+          "start_clearance_m": 0.541,
+          "goal_clearance_m": 1.26
+        }
+      ]
+    }
+  },
+  "total_pairs": 30,
+  "sha256": "e5ebfb158d80293d37ae480d11f541ccdec9d4bc2609e45550e683b65ddf96d3"
+}
