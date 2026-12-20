@@ -1,10 +1,10 @@
 # 期末答辩素材 · 激光建图、窄门导航与 30 项留出测试
 
-[下载 PPT 素材包](ppt_assets.zip) · [12 页编排框架](OUTLINE.md) · [16 秒建图延时片](video/04_mapping.mp4) · [36 秒导航实录](video/11_navigation.mp4)
+[下载 PPT 素材包](ppt_assets.zip) · [12 页编排框架](OUTLINE.md) · [16 秒建图延时片](video/04_mapping.mp4) · [40 秒动态横穿实录](video/11_crossing.mp4) · [36 秒静态精停](video/11_precision.mp4)
 
-![PPO 在重载的 SLAM 地图上穿过窄门](live/navigation.png)
+![扫地机器人横穿后恢复导航](precision/crossing.png)
 
-**演示与对照分开讲。** 本次在 Gazebo 窄门场景沿预设路线采集激光，使用 slam_toolbox 建图，保存并重载后逐格核对一致。PPO 通过两道窄门，停车后真值距目标 0.266 m。该次演示独立于下面的 30 项对照。[地图文件、重载检查与复现说明](slam/README.md)
+**演示与对照分开讲。** 本次在 Gazebo 窄门场景沿预设路线采集激光，使用 slam_toolbox 建图，保存并重载后逐格核对一致。新版演示收紧到达半径并调整 AMCL。静态停车误差 6.5 cm，动态第 3 次停车误差 6.0 cm。动态第 1 次因规划失败中止，第 2 次交会过近。三次配置或启动时序不同，结果独立于 30 项对照。[四次补测与旧版动态原始记录](precision/README.md) · [原 30 cm 版本加目标标记](video/11_marked.mp4) · [地图文件、重载检查与复现说明](slam/README.md)
 
 [47 秒轨迹回放](video/11_replay.mp4) · [完整系统主图](figures/08_outcome.png) · [逐任务数据](data/paired30.csv)
 
@@ -24,7 +24,7 @@
 | 7 | [评测协议](data/protocol.md) · [起终点](data/holdout_portable.json) | 三张已知地图，每张 10 组留出起终点。模型 s103，固定前视 0.8 m。TF 距离 ≤0.30 m 持续 1 s，再用 Gazebo 真值 ≤0.30 m 复核 |
 | 8 | [结果图](figures/08_outcome.png) · [分地图统计](data/summary.csv) | 两边各有 3 次超时，发生在不同任务。共同成功的 24 项中 PPO 快 20 项、持平 1 项、慢 3 项 |
 | 9 | [同一窄门任务均成功](figures/09_rooms_narrow_04.png) · [PPO 通过窄门](figures/09_rooms_narrow_06.png) · [PPO 在密集障碍区超时](figures/09_clutter_open_05.png) | 后两张放在一起。窄门 06 中 PPO 用 30.6 s 到达，Nav2 超时。密集障碍 05 中 PPO 行驶 0.18 m 后超时，Nav2 用 26.1 s 到达 |
-| 11 | [双画面实录](video/11_navigation.mp4) · [门口](live/navigation.png) · [到达](live/11_final.png) | 左侧 Gazebo 顶置相机，右侧 RViz。蓝色为全局路径，红色为激光回波 |
+| 11 | [动态实录](video/11_crossing.mp4) · [交会](precision/crossing.png) · [到达](precision/dynamic3_end.png) | 扫地机横穿时安全层制动，之后通过两道门。黄十字为目标，停车真值误差 6.0 cm。仅代表本次演示 |
 | 备份 | [MP4](video/11_replay.mp4) · [对应时序](examples/) | 按仿真时间同步的 CSV 轨迹回放，非 Gazebo 窗口录屏。前 11 秒为窄门 04，接着各 15 秒为窄门 06、密集障碍 05，最后 6 秒展示结果。前三段依次为 3、10、10 倍速。两侧独立运行，结束后位置保持 |
 | 12 | [补测前](data/system_pairs.csv) · [补测后](data/system_pairs_final.csv) | 汇报补测依据、场景差异和安全干预。导航实录只展示功能验证 |
 
