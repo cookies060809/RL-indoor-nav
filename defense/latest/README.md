@@ -1,6 +1,12 @@
-# 期末答辩素材 · 30 项 Gazebo 留出测试
+# 期末答辩素材 · 激光建图、窄门导航与 30 项留出测试
 
-[下载 PPT 素材包](ppt_assets.zip) · [47 秒轨迹回放](video/11_replay.mp4) · [完整系统主图](figures/08_outcome.png) · [逐任务数据](data/paired30.csv)
+[下载 PPT 素材包](ppt_assets.zip) · [12 页编排框架](OUTLINE.md) · [16 秒建图延时片](video/04_mapping.mp4) · [36 秒导航实录](video/11_navigation.mp4)
+
+![PPO 在重载的 SLAM 地图上穿过窄门](live/navigation.png)
+
+**演示与对照分开讲。** 本次在 Gazebo 窄门场景沿预设路线采集激光，使用 slam_toolbox 建图，保存并重载后逐格核对一致。PPO 通过两道窄门，停车后真值距目标 0.266 m。该次演示独立于下面的 30 项对照。[地图文件、重载检查与复现说明](slam/README.md)
+
+[47 秒轨迹回放](video/11_replay.mp4) · [完整系统主图](figures/08_outcome.png) · [逐任务数据](data/paired30.csv)
 
 **建议结论**　启动异常补测后，两套完整系统均完成 27/30。双方都到达的 24 个任务中，PPO 平均快 0.57 秒，但有 8 个任务触发了合计 50 次安全干预，Nav2 为 0 次。窄门场景里 PPO 通过的任务更多，密集障碍场景里 Nav2 通过的任务更多。现有证据支持讨论效率与可靠性的取舍，无法证明 PPO 全面优于 Nav2。
 
@@ -8,16 +14,19 @@
 
 ## 给制作 PPT 的组员
 
-沿用原 12 页框架，将原第 8 页的 12 项开发集数据移到备份页。第 8、9、11 页优先使用本目录。**系统对照包含定位、规划和控制等全过程，不能把时间差单独归因于局部控制器。**
+建议按新版 12 页框架排版，原 12 项开发集数据移到备份页。**系统对照包含定位、规划和控制等全过程，不能把时间差单独归因于局部控制器。**
 
 | 页码 | 素材 | 图注或口播 |
 |---|---|---|
-| 4 | [住宅](maps/home_map.png) · [窄门](maps/rooms_narrow_map.png) · [密集障碍](maps/clutter_open_map.png) | 均为栅格地图预览，分辨率 0.03 m/格。住宅由课程提供，后两幅由程序生成。尚无本组 SLAM 保存与重载证据 |
+| 2 | [住宅](maps/home_map.png) · [窄门](maps/rooms_narrow_map.png) · [密集障碍](maps/clutter_open_map.png) | 均为栅格地图预览，分辨率 0.03 m/格。住宅由课程提供，后两幅由程序生成。与第 4 页自建图分开标注 |
+| 4 | [建图延时](video/04_mapping.mp4) · [建图结果](slam/08_slam_final.png) · [重载画面](slam/09_reloaded.png) | 预设路线采集，重载核对 100,912 格一致，保留未知区域 |
+| 5 | [激光和 BEV 对照](live/bev_scan.png) · [数据](live/local0051.npz) | 同一仿真时刻的 360 束激光与 32 × 32 局部占据栅格 |
 | 7 | [评测协议](data/protocol.md) · [起终点](data/holdout_portable.json) | 三张已知地图，每张 10 组留出起终点。模型 s103，固定前视 0.8 m。TF 距离 ≤0.30 m 持续 1 s，再用 Gazebo 真值 ≤0.30 m 复核 |
 | 8 | [结果图](figures/08_outcome.png) · [分地图统计](data/summary.csv) | 两边各有 3 次超时，发生在不同任务。共同成功的 24 项中 PPO 快 20 项、持平 1 项、慢 3 项 |
 | 9 | [同一窄门任务均成功](figures/09_rooms_narrow_04.png) · [PPO 通过窄门](figures/09_rooms_narrow_06.png) · [PPO 在密集障碍区超时](figures/09_clutter_open_05.png) | 后两张放在一起。窄门 06 中 PPO 用 30.6 s 到达，Nav2 超时。密集障碍 05 中 PPO 行驶 0.18 m 后超时，Nav2 用 26.1 s 到达 |
-| 11 | [MP4](video/11_replay.mp4) · [对应时序](examples/) | 按仿真时间同步的 CSV 轨迹回放，非 Gazebo 窗口录屏。前 11 秒为窄门 04，接着各 15 秒为窄门 06、密集障碍 05，最后 6 秒展示结果。前三段依次为 3、10、10 倍速。两侧独立运行，结束后位置保持 |
-| 12 | [补测前](data/system_pairs.csv) · [补测后](data/system_pairs_final.csv) | 汇报补测依据、场景差异和安全干预。若需要原版 Gazebo 演示可沿用上次的住宅短片，需标注旧版本 |
+| 11 | [双画面实录](video/11_navigation.mp4) · [门口](live/navigation.png) · [到达](live/11_final.png) | 左侧 Gazebo 顶置相机，右侧 RViz。蓝色为全局路径，红色为激光回波 |
+| 备份 | [MP4](video/11_replay.mp4) · [对应时序](examples/) | 按仿真时间同步的 CSV 轨迹回放，非 Gazebo 窗口录屏。前 11 秒为窄门 04，接着各 15 秒为窄门 06、密集障碍 05，最后 6 秒展示结果。前三段依次为 3、10、10 倍速。两侧独立运行，结束后位置保持 |
+| 12 | [补测前](data/system_pairs.csv) · [补测后](data/system_pairs_final.csv) | 汇报补测依据、场景差异和安全干预。导航实录只展示功能验证 |
 
 ## 完整系统的比较口径
 
@@ -52,10 +61,10 @@
 - 若 30 项都计入，失败统一记 140 s，PPO 为 44.34 s，Nav2 为 41.46 s。PPO 触发干预的 6 个任务中，3 个密集障碍任务占了 109 次干预。下一步优先查看这些任务的起步方向和受阻原因。
 - PPO 的 home_00 与 rooms_narrow_03 分别停在距终点 0.317 m 和 0.307 m，只有 TF 判定通过。另有 3 项超时。Nav2 有 4 项超时。另有 5 次 stack_not_ready 导致所在任务重新启动，涉及 3 组起终点，未把启动失败作为导航失败重复计分。
 
-## 数据来源与未完成项
+## 数据来源与范围
 
 本次从 Ubuntu 的 ROS2proj_review/experiments/frozen_s103_20261219_215508 取得快照。运行记录基线为 a67b0c5，含虚拟机上的实验改动。系统两版表已与每回合 summary.json 和轨迹时间核对，source 是相对实验根目录的路径，source_sha256 为原始 CSV 哈希。原始任务清单哈希与协议一致，发布版仅把地图路径改为文件名，哈希因此不同。训练是随机采样，无法核实所有训练起终点的重叠情况。
 
 [开发集固定路径表](data/dev12_local.csv) 仅供消融分析。每项的 6 组路径哈希一致。s103 和 Nav2 各通过 10/12，共同成功 9 项，平均用时 24.04 和 25.12 s。不要将该结果写成 30 项留出固定路径成绩。
 
-模型包验证通过。项目文件清单校验在 launch_support.py 报错，不能写成整项目校验通过。当前没有新录制的 Gazebo 或 RViz 窗口视频，也没有已验证的自主 SLAM 建图截图。本包中的视频和案例图均由完整系统的实测轨迹生成，示例不代表总体统计。
+模型包验证通过。项目文件清单校验在 launch_support.py 报错，不能写成整项目校验通过。
